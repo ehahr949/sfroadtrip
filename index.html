@@ -364,7 +364,7 @@
   <div class="wrap">
     <p class="eyebrow">Highway 5 · 101 · the coast</p>
     <h1>SF Family<br>Road Trip</h1>
-    <p class="subline" id="subline">Jul 19–24 2026 · Ben, Tavvy, Kennedy, Cameron & Savanna</p>
+    <p class="subline" id="subline">Jul 19–25 2026 · Ben, Tavvy, Kennedy, Cameron & Savanna</p>
     <div class="countdown" id="countdown"></div>
     <div class="progress">
       <div class="pct"><span class="odo" id="odo">0 / 0</span><span class="lab">checked off</span></div>
@@ -422,12 +422,13 @@ const CHEV = '<svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentC
 
 const TRIP = {
   days:[
-    {n:1,date:"Sun · Jul 19",title:"Drive Day + Waterfront + Sushi",type:"drive",dateISO:"2026-07-19",leg:"Home → SF · ~390 mi · ~6½ hr",
+    {n:1,date:"Sun · Jul 19",title:"Drive Day + Cable Cars + Waterfront",type:"drive",dateISO:"2026-07-19",leg:"Home → SF · ~390 mi · ~6½ hr",
      items:[
       {t:"4:30 AM",x:"Leave home — kids sleep in the truck"},
       {t:"7:30 AM",x:"Bravo Farms, Kettleman City — breakfast + Old West play area",a:"33341 Bernard Dr, Kettleman City, CA 93239"},
       {t:"11:30 AM",x:"Arrive SF · drop bags at the Fairmont · park at the Masonic",a:"950 Mason St, San Francisco, CA 94108"},
-      {t:"Afternoon",x:"Cable car down to the wharf — Pier 39 sea lions, Musée Mécanique, Ghirardelli sundaes",a:"Pier 39, San Francisco, CA 94133"}],
+      {t:"Afternoon",x:"Cable Car Museum — see the giant machines pulling the cables (free), then ride a cable car down to the wharf",a:"1201 Mason St, San Francisco, CA 94108",p:"+14154741887"},
+      {t:"Wharf",x:"Pier 39 sea lions, Musée Mécanique, Ghirardelli sundaes",a:"Pier 39, San Francisco, CA 94133"}],
      meals:[{k:"Lunch",x:"Boudin Bakery — chowder in a sourdough bowl",a:"160 Jefferson St, San Francisco, CA 94133",p:"+14153515561"},
             {k:"Dinner",x:"Tamago Sushi — conveyor belt at Pier 39 (walk-in)",a:"2700 Taylor St, San Francisco, CA 94133",p:"+18312571832"}]},
     {n:2,date:"Mon · Jul 20",title:"Golden Gate Park + Korean",type:"city",dateISO:"2026-07-20",leg:"Truck garaged · Muni day",
@@ -436,44 +437,55 @@ const TRIP = {
       {t:"All day",x:"California Academy of Sciences — aquarium, planetarium, rainforest dome",a:"55 Music Concourse Dr, San Francisco, CA 94118",p:"+14153798000"}],
      meals:[{k:"Lunch",x:"Academy café"},
             {k:"Dinner",x:"um.ma — Korean BBQ near the park (reserve)",a:"1220 9th Ave, San Francisco, CA 94122",p:"+14156107515"}]},
-    {n:3,date:"Tue · Jul 21",title:"Redwoods + Sausalito + Chinatown",type:"drive",dateISO:"2026-07-21",leg:"Around Marin · ~40 mi",
+    {n:3,date:"Tue · Jul 21",title:"Redwoods + Sausalito + Tunnel Tops",type:"drive",dateISO:"2026-07-21",leg:"Around Marin + the Presidio · ~45 mi",
      items:[
       {t:"8:30 AM",x:"Muir Woods — reserved parking · flat redwood boardwalk loop",a:"Muir Woods National Monument, Mill Valley, CA 94941",p:"+14155612850"},
       {t:"Midday",x:"Lunch + views in Sausalito"},
-      {t:"Evening",x:"Back over the bridge · Chinatown stroll — fortune cookie factory, Good Mong Kok bao",a:"56 Ross Alley, San Francisco, CA 94108"}],
+      {t:"Afternoon",x:"Presidio Tunnel Tops — playground, lawns & Golden Gate views right after the bridge (let the kids run!)",a:"210 Lincoln Blvd, San Francisco, CA 94129",p:"+14155614323"},
+      {t:"Evening",x:"Chinatown stroll — fortune cookie factory, Good Mong Kok bao",a:"56 Ross Alley, San Francisco, CA 94108"}],
      meals:[{k:"Lunch",x:"Fish. — dockside seafood in Sausalito",a:"350 Harbor Dr, Sausalito, CA 94965",p:"+14153313474"},
             {k:"Dinner",x:"China Live — soup dumplings + Peking duck",a:"644 Broadway, San Francisco, CA 94133",p:"+14157888188"}]},
-    {n:4,date:"Wed · Jul 22",title:"Berkeley — Dad's Alma Mater",type:"city",dateISO:"2026-07-22",leg:"Truck garaged · BART day",
+    {n:4,date:"Wed · Jul 22",title:"Berkeley + Tilden Park",type:"drive",dateISO:"2026-07-22",leg:"Bay Bridge + Tilden hills · ~35 mi",
      items:[
-      {t:"BART",x:"BART under the Bay to Downtown Berkeley (truck stays garaged)",a:"Downtown Berkeley BART, 2160 Shattuck Ave, Berkeley, CA 94704"},
-      {t:"Morning",x:"Up the Campanile · walk Sproul Plaza & Doe Library",a:"Sather Tower, UC Berkeley, Berkeley, CA 94720"},
-      {t:"Afternoon",x:"Lawrence Hall of Science — hands-on exhibits + Bay views (bus up the hill)",a:"1 Centennial Dr, Berkeley, CA 94720"}],
-     meals:[{k:"Lunch",x:"Cheese Board Collective — the co-op pizza of the day",a:"1512 Shattuck Ave, Berkeley, CA 94709",p:"+15105493183"},
+      {t:"Morning",x:"UC Berkeley — up the Campanile, Sproul Plaza & Dad's old spots on campus",a:"Sather Tower, UC Berkeley, Berkeley, CA 94720"},
+      {t:"Afternoon",x:"Tilden Regional Park — Little Farm (bring veggies to feed the animals!)",a:"1500 Central Park Dr, Berkeley, CA 94708",p:"+15105442233"},
+      {t:"Then",x:"Redwood Valley Railway — ride the mini steam train, if running",a:"2481 Grizzly Peak Blvd, Orinda, CA 94563",p:"+15105486100"}],
+     meals:[{k:"Lunch",x:"Cheese Board Collective pizza — or Saul's Deli for a sit-down",a:"1512 Shattuck Ave, Berkeley, CA 94709",p:"+15105493183"},
             {k:"Dinner",x:"Udon Mugizo, Japantown — mentai cream udon",a:"1581 Webster St, San Francisco, CA 94115",p:"+14159313118"}]},
-    {n:5,date:"Thu · Jul 23",title:"Santa Cruz → Marina",type:"drive",dateISO:"2026-07-23",leg:"SF → Santa Cruz → Marina · ~107 mi",
+    {n:5,date:"Thu · Jul 23",title:"Roaring Camp → Santa Cruz → Monterey",type:"drive",dateISO:"2026-07-23",leg:"SF → Felton → Santa Cruz → Monterey · ~125 mi",
      items:[
-      {t:"Morning",x:"Check out · drive to Santa Cruz (~1.5 hr)",a:"400 Beach St, Santa Cruz, CA 95060"},
-      {t:"11–3",x:"Santa Cruz Beach Boardwalk — Giant Dipper, arcade, beach",a:"400 Beach St, Santa Cruz, CA 95060",p:"+18314235590"},
-      {t:"~4 PM",x:"Drive to Marina · settle in with our friends"}],
+      {t:"9:00 AM",x:"Check out of the Fairmont · drive to Roaring Camp, Felton",a:"5401 Graham Hill Rd, Felton, CA 95018",p:"+18313354484"},
+      {t:"10:45 AM",x:"Roaring Camp grounds — old locomotives, logging-town buildings, general store (~60–75 min, no train ride)"},
+      {t:"12:30–6",x:"Santa Cruz Beach Boardwalk — Giant Dipper, arcade, beach, sea lions on the wharf",a:"400 Beach St, Santa Cruz, CA 95060",p:"+18314235590"},
+      {t:"~6 PM",x:"Drive to Monterey · check in at Holiday Inn Express, Cannery Row",a:"443 Wave St, Monterey, CA 93940",p:"+18313721800"},
+      {t:"Fallback",x:"If Roaring Camp is a hassle: skip it → Natural Bridges State Beach (tide pools + rock arch) → Boardwalk",a:"2531 W Cliff Dr, Santa Cruz, CA 95060"}],
      meals:[{k:"Lunch",x:"Boardwalk — corn dogs + garlic fries"},
-            {k:"Dinner",x:"With friends in Marina — their pick"}]},
-    {n:6,date:"Fri · Jul 24",title:"Aquarium → OstrichLand → Solvang → Home",type:"drive",dateISO:"2026-07-24",leg:"Monterey → home (101) · ~365 mi",
+            {k:"Dinner",x:"Cannery Row, Monterey — walk from the hotel",a:"Cannery Row, Monterey, CA 93940"}]},
+    {n:6,date:"Fri · Jul 24",title:"Relaxed Monterey Day",type:"city",dateISO:"2026-07-24",leg:"Walk everywhere · truck parked",
      items:[
-      {t:"9:00 AM",x:"Monterey Bay Aquarium — otters, kelp forest, jellyfish",a:"886 Cannery Row, Monterey, CA 93940",p:"+18316484800"},
+      {t:"Morning",x:"Walk to the Monterey Bay Aquarium — otters, kelp forest, jellyfish (arrive near opening, skip parking)",a:"886 Cannery Row, Monterey, CA 93940",p:"+18316484800"},
+      {t:"Midday",x:"Lunch + shops on Cannery Row",a:"Cannery Row, Monterey, CA 93940"},
+      {t:"Afternoon",x:"Coastal Recreation Trail walk · optional Pacific Grove / Lovers Point",a:"Lovers Point Park, Pacific Grove, CA 93950"},
+      {t:"Evening",x:"Dinner within walking distance · 2nd night at Holiday Inn Express"}],
+     meals:[{k:"Lunch",x:"Cannery Row, Monterey",a:"Cannery Row, Monterey, CA 93940"},
+            {k:"Dinner",x:"Walkable spot near the hotel"}]},
+    {n:7,date:"Sat · Jul 25",title:"OstrichLand → Solvang → Home",type:"drive",dateISO:"2026-07-25",leg:"Monterey → home (101) · ~365 mi",
+     items:[
+      {t:"By 11 AM",x:"Check out (earlier is easier) · head south on Highway 101"},
       {t:"~2:30",x:"OstrichLand USA (Buellton) — hand-feed ostriches & emus",a:"610 E Hwy 246, Solvang, CA 93463",p:"+18056869696"},
       {t:"~3:30",x:"Solvang — Danish village + Olsen's bakery for the road",a:"1529 Mission Dr, Solvang, CA 93463",p:"+18056886314"},
-      {t:"~4:30",x:"Last leg home (~3 hr)"}],
-     meals:[{k:"Lunch",x:"Cannery Row, Monterey",a:"Cannery Row, Monterey, CA 93940"},
+      {t:"~4:30",x:"Last leg home to Lake Forest (~3 hr)"}],
+     meals:[{k:"Lunch",x:"Solvang"},
             {k:"Dinner",x:"On the road / home"}]}
   ],
   booking:[
+    {x:"Holiday Inn Express Monterey–Cannery Row — 2 nights, Jul 23–25 (reservations 1-888-465-4329)"},
     {x:"Monterey Bay Aquarium tickets (Fri Jul 24) — sells out on summer days"},
     {x:"California Academy of Sciences timed tickets (Mon Jul 20)"},
-    {x:"Lawrence Hall of Science tickets (Wed Jul 22)"},
     {x:"Call Masonic Garage re: truck clearance — (415) 474-1567"},
-    {x:"Set up Clipper on our phones (or plan to tap a card)"}
+    {x:"Set up Clipper on our phones (or plan to tap a card) — for Day 1–2 Muni"}
   ],
-  bookingNote:"✓ Muir Woods parking and the Fairmont (Jul 19–23) are already booked. Everything else — Tamago, udon, China Live, Cheese Board, cable cars, Santa Cruz, OstrichLand, Solvang — is walk-in.",
+  bookingNote:"✓ Muir Woods parking and the Fairmont (Jul 19–23) are already booked. Everything else — Cable Car Museum, Tunnel Tops, Tilden Little Farm, Roaring Camp grounds, restaurants, OstrichLand, Solvang — is walk-in or free.",
   trivia:[
     {t:"On the 5",e:"🛻",tag:"The drive up · Day 1",q:[
       {q:"What's the capital of California?",c:["Los Angeles","Sacramento","San Francisco"],a:1},
@@ -630,7 +642,7 @@ const TRIP = {
       {q:"A group of fish swimming together is a ___.",c:["School","Class","Team"],a:0},
       {q:"To see underwater you might wear ___.",c:["Goggles","Mittens","A hat"],a:0},
       {q:"Whales come up to the surface to breathe through a ___.",c:["Blowhole","Straw","Nose ring"],a:0}]},
-    {t:"The Way Home",e:"🎢",tag:"Santa Cruz & Solvang · Days 5–6",q:[
+    {t:"The Way Home",e:"🎢",tag:"Santa Cruz & Solvang · Days 5 & 7",q:[
       {q:"At OstrichLand you also feed ostriches' cousins, the ___.",c:["Emus","Turkeys","Penguins"],a:0},
       {q:"Ostriches are the world's ___ birds.",c:["Largest","Smallest","Fastest-flying"],a:0},
       {q:"Can ostriches fly?",c:["No","Yes","Only at night"],a:0},
@@ -719,25 +731,25 @@ const TRIP = {
   reference:[
     {h:"Stays",rows:[
       {k:"SF — Fairmont",v:"Jul 19–23 ✓"},
-      {k:"Nob Hill suite",v:"~$625/nt"},
-      {k:"Marina",v:"friends' place"}],
-     p:"Park the truck a block away at the SF Masonic Garage, 1111 California St (~$45/nt) instead of the $100 valet — confirm clearance first."},
+      {k:"Monterey — Holiday Inn Express",v:"Jul 23–25"},
+      {k:"Cannery Row",v:"walk everywhere"}],
+     p:"Fairmont: park a block away at the SF Masonic Garage, 1111 California St (~$45/nt) vs the $100 valet — confirm truck clearance. Holiday Inn Express, 443 Wave St (831-372-1800): free parking + breakfast, walk to the aquarium and Cannery Row."},
     {h:"Getting around",rows:[
-      {k:"Truck garaged",v:"Days 1·2·4"},
-      {k:"Drive the truck",v:"Days 3·5·6"},
-      {k:"Kids on Muni",v:"free"}],
-     p:"Day 1 cable car + F-line streetcar · Day 2 Muni Metro to the park · Day 4 BART under the Bay to Berkeley. Adults tap a card or phone; cable car ~$9/ride (under 5 free); BART ~$5 each way."},
+      {k:"Truck garaged",v:"Days 1–2"},
+      {k:"Drive the truck",v:"Days 3–5, 7"},
+      {k:"Monterey",v:"walkable"}],
+     p:"Day 1 cable car + Cable Car Museum · Day 2 Muni to the park (kids ride free). Days 3–5 you'll want the truck (Marin, Berkeley/Tilden, Roaring Camp/Santa Cruz). Friday in Monterey is all on foot from the hotel."},
     {h:"The food run",rows:[],
-     p:"Sun — Tamago conveyor sushi · Mon — um.ma Korean · Tue — China Live (Chinatown) · Wed — Udon Mugizo, Japantown · plus Boudin, Cheese Board pizza, Ghirardelli & Solvang pastries along the way."},
+     p:"Sun — Tamago conveyor sushi · Mon — um.ma Korean · Tue — China Live (Chinatown) · Wed — Udon Mugizo, Japantown · Thu–Fri — Cannery Row, Monterey · plus Boudin, Cheese Board pizza (or Saul's), Ghirardelli & Solvang pastries along the way."},
     {h:"Drive legs",rows:[
       {k:"Home → SF",v:"~390 mi"},
-      {k:"SF → Santa Cruz",v:"~76 mi"},
-      {k:"Boardwalk → Marina",v:"~31 mi"},
+      {k:"SF → Santa Cruz",v:"~78 mi"},
+      {k:"Santa Cruz → Monterey",v:"~45 mi"},
       {k:"Monterey → home (101)",v:"~365 mi"},
-      {k:"Round trip",v:"~955 mi"}],
-     p:"Leave by 4:30–5 AM to dodge LA + Bay traffic; home via Highway 101 for OstrichLand & Solvang."},
+      {k:"Round trip",v:"~965 mi"}],
+     p:"Leave home 4:30–5 AM Sunday; leave SF ~9 AM Thursday; leave Monterey early Saturday. Home via Highway 101 for OstrichLand & Solvang."},
     {h:"Links",rows:[],
-     p:'<a href="https://www.montereybayaquarium.org">Monterey Aquarium</a> · <a href="https://www.calacademy.org">Cal Academy</a> · <a href="https://lawrencehallofscience.org">Lawrence Hall</a> · <a href="https://www.ostrichlandusa.com">OstrichLand</a> · <a href="https://www.solvangusa.com">Solvang</a> · <a href="https://www.clippercard.com">Clipper</a>'}
+     p:'<a href="https://www.montereybayaquarium.org">Monterey Aquarium</a> · <a href="https://www.calacademy.org">Cal Academy</a> · <a href="https://www.ebparks.org/parks/tilden">Tilden Park</a> · <a href="https://www.roaringcamp.com">Roaring Camp</a> · <a href="https://www.ostrichlandusa.com">OstrichLand</a> · <a href="https://www.solvangusa.com">Solvang</a>'}
   ]
 };
 
@@ -1150,7 +1162,7 @@ function dayStatus(){
   let live=null;
   TRIP.days.forEach(d=>{const dt=new Date(d.dateISO+'T00:00:00');if(dt.getTime()===today.getTime())live=d.n;});
   if(live){el.textContent=`Day ${live} · today`;el.classList.add('live');return live;}
-  const start=new Date('2026-07-19T00:00:00'), end=new Date('2026-07-24T00:00:00');
+  const start=new Date('2026-07-19T00:00:00'), end=new Date('2026-07-25T00:00:00');
   const diff=Math.round((start-today)/86400000);
   if(diff>0)el.textContent=`${diff} day${diff===1?'':'s'} to go`;
   else if(today>end)el.textContent='Trip complete';
