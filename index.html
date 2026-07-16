@@ -1,0 +1,1179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>SF Family Road Trip</title>
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="SF Trip">
+<meta name="theme-color" content="#0F3A40">
+<link rel="apple-touch-icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'><rect width='180' height='180' rx='42' fill='%230F3A40'/><circle cx='90' cy='70' r='26' fill='none' stroke='%23EE9B2D' stroke-width='11'/><path d='M90 96 L90 150' stroke='%23EE9B2D' stroke-width='11' stroke-linecap='round'/><path d='M64 150 h52' stroke='%231E7C86' stroke-width='9' stroke-linecap='round'/></svg>">
+<link rel="manifest" href="data:application/manifest+json,{%22name%22:%22SF%20Family%20Road%20Trip%22,%22short_name%22:%22SF%20Trip%22,%22display%22:%22standalone%22,%22background_color%22:%22%23F4EDDF%22,%22theme_color%22:%22%230F3A40%22,%22start_url%22:%22.%22}">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Inter:wght@400;500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --sand:#F4EDDF;
+    --sand-deep:#EBE1CD;
+    --paper:#FFFFFF;
+    --ink:#173239;
+    --pine:#0F3A40;
+    --sea:#1E7C86;
+    --sea-soft:#E1EFEE;
+    --sun:#EE9B2D;
+    --coral:#E36552;
+    --muted:#6E8083;
+    --line:#DCD2BE;
+    --done:#9AA9A4;
+    --shadow:0 2px 10px rgba(15,58,64,.06),0 10px 30px rgba(15,58,64,.05);
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
+  html,body{margin:0;padding:0;}
+  body{
+    background:var(--sand);
+    color:var(--ink);
+    font-family:'Inter',system-ui,sans-serif;
+    line-height:1.5;
+    padding-bottom:84px;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:640px;margin:0 auto;padding:0 16px;}
+
+  /* ---- header ---- */
+  header{
+    padding:calc(env(safe-area-inset-top) + 22px) 0 18px;
+    background:
+      radial-gradient(120% 90% at 82% -10%, rgba(238,155,45,.20), transparent 60%),
+      linear-gradient(180deg,#0F3A40 0%, #10454C 100%);
+    color:#F4EDDF;border-radius:0 0 26px 26px;position:relative;overflow:hidden;
+  }
+  header::after{content:"";position:absolute;left:0;right:0;bottom:0;height:3px;
+    background:repeating-linear-gradient(90deg,var(--sun) 0 16px,transparent 16px 30px);opacity:.7;}
+  .eyebrow{font-family:'Space Mono',monospace;font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--sun);margin:0 0 6px;}
+  h1{font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:33px;line-height:1.02;margin:0;letter-spacing:-.02em;}
+  .subline{font-family:'Space Mono',monospace;font-size:12.5px;color:#BcD;color:rgba(244,237,223,.75);margin:9px 0 0;}
+
+  /* ---- progress road ---- */
+  .progress{margin:18px 0 2px;}
+  .progress .pct{display:flex;align-items:baseline;justify-content:space-between;margin-bottom:7px;}
+  .progress .odo{font-family:'Space Mono',monospace;font-weight:700;font-size:14px;color:#F4EDDF;letter-spacing:.02em;}
+  .progress .lab{font-family:'Space Mono',monospace;font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;color:rgba(244,237,223,.6);}
+  .road{height:12px;border-radius:7px;background:#0a2b30;position:relative;overflow:hidden;border:1px solid rgba(255,255,255,.08);}
+  .road .fill{position:absolute;inset:0;width:0;background:linear-gradient(90deg,var(--sea),#31A6A0);border-radius:7px;transition:width .5s cubic-bezier(.4,0,.2,1);}
+  .road .dash{position:absolute;top:50%;left:0;right:0;height:2px;transform:translateY(-50%);
+    background:repeating-linear-gradient(90deg,rgba(244,237,223,.85) 0 9px,transparent 9px 20px);}
+
+  /* ---- tab panels + bottom tab bar ---- */
+  .tab-panel{display:none;}
+  .tab-panel.active{display:block;animation:tabin .22s ease;}
+  @keyframes tabin{from{opacity:0;transform:translateY(6px);}to{opacity:1;transform:none;}}
+  .tabbar{position:fixed;left:0;right:0;bottom:0;z-index:60;display:flex;
+    background:rgba(255,253,248,.92);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
+    border-top:1px solid var(--line);padding:6px 4px calc(env(safe-area-inset-bottom) + 6px);}
+  .tabbtn{flex:1;background:none;border:none;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:3px;
+    padding:6px 2px;color:var(--muted);font-family:'Space Mono',monospace;font-size:10px;font-weight:700;
+    letter-spacing:.04em;text-transform:uppercase;transition:.15s;border-radius:12px;}
+  .tabbtn svg{width:24px;height:24px;}
+  .tabbtn.on{color:var(--sea);}
+  .tabbtn.on svg{transform:translateY(-1px);}
+  .tabbtn:active{transform:scale(.92);}
+
+  section{margin:26px 0;}
+  section:first-child{margin-top:20px;}
+  .sec-head{display:flex;align-items:center;gap:10px;margin:0 0 14px;}
+  .sec-head h2{font-family:'Bricolage Grotesque',sans-serif;font-weight:700;font-size:20px;margin:0;letter-spacing:-.01em;}
+  .sec-head .count{font-family:'Space Mono',monospace;font-size:11px;color:var(--muted);background:var(--sand-deep);
+    padding:3px 9px;border-radius:11px;font-weight:700;}
+
+  /* ---- route + day cards ---- */
+  .route{position:relative;padding-left:34px;}
+  .route::before{content:"";position:absolute;left:11px;top:8px;bottom:8px;width:3px;
+    background:repeating-linear-gradient(180deg,var(--sea) 0 10px,transparent 10px 18px);opacity:.5;}
+  .stop{position:relative;margin-bottom:14px;}
+  .node{position:absolute;left:-34px;top:16px;width:24px;height:24px;border-radius:50%;
+    background:var(--paper);border:2.5px solid var(--sea);color:var(--pine);
+    font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:12px;
+    display:flex;align-items:center;justify-content:center;z-index:2;}
+  .stop.drive .node{border-color:var(--coral);color:var(--coral);}
+
+  .card{background:var(--paper);border-radius:16px;box-shadow:var(--shadow);overflow:hidden;}
+  .card>.d-head{display:flex;align-items:center;gap:11px;padding:15px 16px;cursor:pointer;user-select:none;}
+  .d-date{font-family:'Space Mono',monospace;font-size:10.5px;color:var(--muted);text-transform:uppercase;letter-spacing:.08em;}
+  .d-title{font-family:'Bricolage Grotesque',sans-serif;font-weight:700;font-size:15.5px;line-height:1.2;margin:2px 0 0;letter-spacing:-.01em;}
+  .d-head .txt{flex:1;min-width:0;}
+  .tag{font-family:'Space Mono',monospace;font-size:9px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;
+    padding:3px 7px;border-radius:6px;white-space:nowrap;}
+  .tag.city{background:var(--sea-soft);color:var(--sea);}
+  .tag.drive{background:#FBE4DF;color:var(--coral);}
+  .chev{width:20px;height:20px;flex:0 0 auto;color:var(--muted);transition:transform .25s;}
+  .card.open .chev{transform:rotate(180deg);}
+  .d-body{max-height:0;overflow:hidden;transition:max-height .35s ease;}
+  .card.open .d-body{max-height:1400px;}
+  .d-inner{padding:2px 16px 14px;}
+
+  /* ---- checkable rows ---- */
+  .row{display:flex;gap:11px;align-items:flex-start;padding:9px 0;border-top:1px solid #F0EADC;cursor:pointer;}
+  .row:first-child{border-top:none;}
+  .box{flex:0 0 auto;width:21px;height:21px;border-radius:7px;border:2px solid var(--line);margin-top:1px;
+    display:flex;align-items:center;justify-content:center;transition:.18s;background:var(--paper);}
+  .box svg{width:12px;height:12px;stroke:#fff;stroke-width:3.5;fill:none;stroke-linecap:round;stroke-linejoin:round;
+    stroke-dasharray:18;stroke-dashoffset:18;transition:stroke-dashoffset .2s .05s;}
+  .row.done .box{background:var(--sun);border-color:var(--sun);}
+  .row.done .box svg{stroke-dashoffset:0;}
+  .row .content{flex:1;min-width:0;transition:.18s;}
+  .row .when{font-family:'Space Mono',monospace;font-size:10.5px;color:var(--sea);font-weight:700;letter-spacing:.02em;}
+  .row.drive .when{color:var(--coral);}
+  .row .what{font-size:14px;line-height:1.4;color:var(--ink);margin-top:1px;}
+  .row .kind{font-family:'Space Mono',monospace;font-size:10.5px;color:var(--muted);font-weight:700;text-transform:uppercase;letter-spacing:.06em;}
+  .row.done .what,.row.done .kind{color:var(--done);text-decoration:line-through;text-decoration-color:rgba(154,169,164,.7);}
+  .row.done .when{color:var(--done);text-decoration:line-through;}
+  .row:active .box{transform:scale(.88);}
+
+  .note{font-size:12.5px;color:var(--muted);line-height:1.45;margin:8px 2px 0;}
+  .note b{color:var(--pine);font-weight:600;}
+
+  /* plain checklist cards (booking / packing) */
+  .list-card{background:var(--paper);border-radius:16px;box-shadow:var(--shadow);padding:6px 16px;}
+  .list-card .row .what{font-size:14.5px;}
+
+  /* reference accordion */
+  .acc{background:var(--paper);border-radius:14px;box-shadow:var(--shadow);margin-bottom:10px;overflow:hidden;}
+  .acc>button{width:100%;text-align:left;background:none;border:none;padding:15px 16px;display:flex;align-items:center;justify-content:space-between;cursor:pointer;font-family:'Bricolage Grotesque',sans-serif;font-weight:700;font-size:15px;color:var(--pine);}
+  .acc .chev{color:var(--muted);}
+  .acc.open .chev{transform:rotate(180deg);}
+  .acc-body{max-height:0;overflow:hidden;transition:max-height .35s ease;}
+  .acc.open .acc-body{max-height:1600px;}
+  .acc-inner{padding:0 16px 16px;font-size:13.5px;line-height:1.55;color:var(--ink);}
+  .acc-inner h4{font-family:'Bricolage Grotesque',sans-serif;margin:14px 0 4px;font-size:14px;color:var(--pine);}
+  .acc-inner p{margin:4px 0;}
+  .acc-inner .m{font-family:'Space Mono',monospace;font-size:12px;color:var(--sea);}
+  .acc-inner a{color:var(--sea);text-decoration:none;border-bottom:1px solid var(--sea-soft);}
+  .kv{display:flex;justify-content:space-between;gap:10px;padding:6px 0;border-top:1px solid #F0EADC;}
+  .kv:first-child{border-top:none;}
+  .kv .k{color:var(--muted);}.kv .v{font-family:'Space Mono',monospace;font-size:12px;text-align:right;}
+
+  footer{margin:34px 0 10px;text-align:center;}
+  .reset{background:none;border:1px solid var(--line);color:var(--muted);font-family:'Space Mono',monospace;
+    font-size:11px;letter-spacing:.06em;text-transform:uppercase;padding:9px 16px;border-radius:20px;cursor:pointer;}
+  .reset:active{transform:scale(.96);}
+  .sync{font-family:'Space Mono',monospace;font-size:10.5px;color:var(--muted);margin-top:12px;letter-spacing:.04em;}
+  .sync b{color:var(--sea);}
+
+  /* address + maps button */
+  .geo{display:flex;align-items:center;gap:8px;margin-top:6px;flex-wrap:wrap;}
+  .addr{font-family:'Space Mono',monospace;font-size:11px;line-height:1.3;color:var(--muted);}
+  .maps{flex:0 0 auto;display:inline-flex;align-items:center;gap:4px;font-family:'Space Mono',monospace;
+    font-size:10px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--sea);
+    background:var(--sea-soft);border:1px solid #CBE4E1;padding:5px 10px 5px 8px;border-radius:20px;text-decoration:none;}
+  .maps .pin{width:12px;height:12px;}
+  .maps:active{transform:scale(.93);}
+  .row.done .addr{text-decoration:line-through;color:var(--done);}
+  .row.done .maps{opacity:.5;}
+
+  /* countdown pill */
+  .countdown{display:inline-block;margin-top:12px;font-family:'Space Mono',monospace;font-weight:700;
+    font-size:12px;letter-spacing:.05em;color:var(--pine);background:var(--sun);padding:6px 13px;border-radius:20px;}
+  .countdown.live{background:var(--coral);color:#fff;}
+  .countdown:empty{display:none;}
+
+  /* call button (sun variant of maps) */
+  .call{flex:0 0 auto;display:inline-flex;align-items:center;gap:4px;font-family:'Space Mono',monospace;
+    font-size:10px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#B26608;
+    background:#FBEAD2;border:1px solid #F1D3A6;padding:5px 10px 5px 8px;border-radius:20px;text-decoration:none;}
+  .call .pin{width:12px;height:12px;}
+  .call:active{transform:scale(.93);}
+  .row.done .call{opacity:.5;}
+
+  /* drive-leg line in day header */
+  .d-leg{font-family:'Space Mono',monospace;font-size:10px;color:var(--sea);margin-top:3px;letter-spacing:.01em;}
+  .stop.drive .d-leg{color:var(--coral);}
+
+  /* today highlight */
+  .stop.today .node{background:var(--sun);border-color:var(--sun);color:#fff;box-shadow:0 0 0 5px rgba(238,155,45,.22);}
+  .stop.today .card{outline:2px solid var(--sun);outline-offset:0;}
+  .stop.today .d-head::after{content:"TODAY";font-family:'Space Mono',monospace;font-size:9px;font-weight:700;
+    letter-spacing:.12em;color:#fff;background:var(--coral);padding:3px 7px;border-radius:6px;align-self:flex-start;}
+
+  /* notes */
+  .notes-lab{display:block;font-family:'Space Mono',monospace;font-size:10px;letter-spacing:.1em;text-transform:uppercase;
+    color:var(--muted);margin:12px 0 5px;}
+  textarea.notes{width:100%;min-height:52px;resize:vertical;border:1px dashed var(--line);border-radius:10px;
+    background:#FCFAF4;padding:9px 11px;font-family:'Inter',sans-serif;font-size:13.5px;color:var(--ink);line-height:1.4;}
+  textarea.notes:focus{outline:none;border-color:var(--sea);border-style:solid;background:#fff;}
+
+  /* trivia packs */
+  .packs{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+  .pack{text-align:left;background:var(--paper);border:1px solid var(--line);border-radius:15px;box-shadow:var(--shadow);
+    padding:14px;cursor:pointer;transition:.15s;display:flex;flex-direction:column;gap:3px;}
+  .pack:active{transform:scale(.97);}
+  .pack .pe{font-size:26px;line-height:1;}
+  .pack .pt{font-family:'Bricolage Grotesque',sans-serif;font-weight:700;font-size:15px;color:var(--pine);margin-top:6px;letter-spacing:-.01em;}
+  .pack .ptag{font-family:'Space Mono',monospace;font-size:9.5px;color:var(--muted);letter-spacing:.02em;line-height:1.3;}
+  .pack .pmeta{display:flex;align-items:center;justify-content:space-between;margin-top:8px;}
+  .pack .pq{font-family:'Space Mono',monospace;font-size:10px;color:var(--sea);font-weight:700;text-transform:uppercase;letter-spacing:.06em;}
+  .pack .pbest{font-family:'Space Mono',monospace;font-size:10px;color:var(--sun);font-weight:700;}
+  .pack .play{margin-top:10px;font-family:'Space Mono',monospace;font-size:10.5px;font-weight:700;letter-spacing:.08em;
+    text-transform:uppercase;color:#fff;background:var(--sea);text-align:center;padding:8px;border-radius:9px;}
+
+  /* quiz overlay */
+  #quiz{position:fixed;inset:0;z-index:100;background:linear-gradient(180deg,#0F3A40,#10454C);color:#F4EDDF;
+    display:none;flex-direction:column;padding:calc(env(safe-area-inset-top) + 14px) 18px 22px;}
+  #quiz.open{display:flex;}
+  .q-bar{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;}
+  #quizTitle{font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:18px;letter-spacing:-.01em;}
+  .q-close{background:rgba(255,255,255,.12);border:none;color:#F4EDDF;width:34px;height:34px;border-radius:50%;
+    font-size:18px;cursor:pointer;line-height:1;}
+  #quizBody{flex:1;display:flex;flex-direction:column;max-width:560px;width:100%;margin:0 auto;}
+  .q-top{display:flex;justify-content:space-between;font-family:'Space Mono',monospace;font-size:12px;
+    color:rgba(244,237,223,.7);margin:8px 0 14px;font-weight:700;}
+  .q-score{color:var(--sun);}
+  .q-text{font-family:'Bricolage Grotesque',sans-serif;font-weight:700;font-size:22px;line-height:1.25;margin-bottom:20px;letter-spacing:-.01em;}
+  .q-choices{display:flex;flex-direction:column;gap:10px;}
+  .q-choice{text-align:left;background:rgba(255,255,255,.07);border:1.5px solid rgba(255,255,255,.16);color:#F4EDDF;
+    padding:15px 16px;border-radius:13px;font-family:'Inter',sans-serif;font-size:15.5px;font-weight:500;cursor:pointer;transition:.15s;}
+  .q-choice:active{transform:scale(.98);}
+  .q-choice.correct{background:#2E9E6B;border-color:#3BC888;color:#fff;}
+  .q-choice.wrong{background:#C4483C;border-color:#E0645A;color:#fff;}
+  .q-choice:disabled{cursor:default;}
+  .q-fact{display:none;margin-top:16px;font-size:13.5px;line-height:1.5;color:rgba(244,237,223,.85);
+    background:rgba(238,155,45,.14);border-left:3px solid var(--sun);padding:11px 13px;border-radius:8px;}
+  .q-next{margin-top:auto;background:var(--sun);color:#123;border:none;font-family:'Bricolage Grotesque',sans-serif;
+    font-weight:800;font-size:16px;padding:16px;border-radius:13px;cursor:pointer;width:100%;letter-spacing:.01em;}
+  .q-next:active{transform:scale(.98);}
+  .q-result{text-align:center;margin:auto 0;display:flex;flex-direction:column;gap:8px;align-items:center;}
+  .q-big{font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:62px;color:var(--sun);line-height:1;}
+  .q-msg{font-family:'Bricolage Grotesque',sans-serif;font-weight:700;font-size:22px;}
+  .q-best{font-family:'Space Mono',monospace;font-size:12px;color:rgba(244,237,223,.6);margin-bottom:16px;}
+  .q-result .q-next{margin-top:6px;max-width:320px;}
+  .q-done{background:none;border:1px solid rgba(255,255,255,.25);color:#F4EDDF;font-family:'Space Mono',monospace;
+    font-size:12px;letter-spacing:.06em;text-transform:uppercase;padding:12px 18px;border-radius:20px;cursor:pointer;margin-top:10px;}
+
+  @media (prefers-reduced-motion: reduce){*{transition:none!important;}}
+
+  /* PIN lock screen */
+  #lock{position:fixed;inset:0;z-index:200;display:flex;align-items:center;justify-content:center;padding:24px;
+    transition:opacity .3s ease;background:radial-gradient(120% 90% at 50% -5%, #17545C, #0F3A40 70%);}
+  .lock-card{width:100%;max-width:320px;text-align:center;color:#F4EDDF;}
+  .lock-badge{width:60px;height:60px;margin:0 auto 16px;border-radius:50%;background:rgba(255,255,255,.1);
+    display:flex;align-items:center;justify-content:center;color:var(--sun);}
+  .lock-badge svg{width:28px;height:28px;}
+  .lock-title{font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:24px;letter-spacing:-.01em;}
+  .lock-sub{font-family:'Space Mono',monospace;font-size:12px;color:rgba(244,237,223,.65);margin-top:6px;letter-spacing:.04em;}
+  .pin-dots{display:flex;gap:16px;justify-content:center;margin:26px 0 8px;}
+  .pin-dots span{width:15px;height:15px;border-radius:50%;border:2px solid rgba(244,237,223,.5);transition:.15s;}
+  .pin-dots span.on{background:var(--sun);border-color:var(--sun);transform:scale(1.1);}
+  .pin-err{font-family:'Space Mono',monospace;font-size:12px;color:#F3A9A0;min-height:18px;margin-bottom:12px;}
+  .keypad{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;max-width:260px;margin:0 auto;}
+  .key{aspect-ratio:1.4;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.14);color:#F4EDDF;
+    border-radius:14px;font-family:'Bricolage Grotesque',sans-serif;font-weight:700;font-size:24px;cursor:pointer;transition:.1s;}
+  .key:active{background:rgba(255,255,255,.24);transform:scale(.95);}
+  .key-blank{visibility:hidden;}
+  .shake{animation:shake .4s;}
+  @keyframes shake{0%,100%{transform:translateX(0);}20%,60%{transform:translateX(-9px);}40%,80%{transform:translateX(9px);}}
+
+  .relock{margin-top:14px;background:none;border:none;color:var(--muted);font-family:'Space Mono',monospace;
+    font-size:11px;letter-spacing:.05em;cursor:pointer;}
+  .relock:active{opacity:.6;}
+
+  /* spinner */
+  .spinner{background:var(--paper);border-radius:16px;box-shadow:var(--shadow);padding:16px;margin-bottom:14px;text-align:center;}
+  .spin-lab{font-family:'Space Mono',monospace;font-size:11px;letter-spacing:.04em;color:var(--muted);text-transform:uppercase;}
+  .spin-names{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:12px 0;}
+  .sname{border:1.5px solid var(--line);background:var(--sand);color:var(--pine);border-radius:20px;
+    padding:8px 14px;font-family:'Inter',sans-serif;font-weight:600;font-size:14px;cursor:pointer;transition:.12s;}
+  .sname.lit{background:var(--sun);border-color:var(--sun);color:#fff;}
+  .sname.win{background:var(--coral);border-color:var(--coral);color:#fff;transform:scale(1.06);}
+  .spin-btn{background:var(--pine);color:#F4EDDF;border:none;font-family:'Bricolage Grotesque',sans-serif;font-weight:800;
+    font-size:16px;padding:13px 30px;border-radius:12px;cursor:pointer;}
+  .spin-btn:active{transform:scale(.97);}
+  .spin-result{font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:20px;color:var(--coral);
+    margin-top:12px;min-height:24px;}
+  .spin-hint{font-family:'Space Mono',monospace;font-size:10px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-top:10px;}
+
+  /* full-screen prize wheel */
+  #spinOverlay{position:fixed;inset:0;z-index:120;display:none;flex-direction:column;align-items:center;justify-content:center;
+    gap:18px;padding:calc(env(safe-area-inset-top) + 20px) 20px 30px;overflow:hidden;
+    background:radial-gradient(120% 90% at 50% 0%, #17545C, #0F3A40 70%);}
+  #spinOverlay.open{display:flex;}
+  .spin-x{position:absolute;top:calc(env(safe-area-inset-top) + 14px);right:16px;background:rgba(255,255,255,.14);color:#F4EDDF;}
+  .wheel-title{font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:26px;color:#F4EDDF;letter-spacing:-.01em;}
+  .wheel-stage{position:relative;width:min(82vw,340px);height:min(82vw,340px);}
+  #wheelSvg{width:100%;height:100%;filter:drop-shadow(0 10px 24px rgba(0,0,0,.35));}
+  #wheelG{transform-origin:150px 150px;}
+  .wheel-seg-text{font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:15px;fill:#fff;}
+  .wheel-pointer{position:absolute;top:-6px;left:50%;transform:translateX(-50%);z-index:3;
+    width:0;height:0;border-left:16px solid transparent;border-right:16px solid transparent;
+    border-top:26px solid var(--sun);filter:drop-shadow(0 2px 3px rgba(0,0,0,.4));}
+  .wheel-hub{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);z-index:2;
+    width:64px;height:64px;border-radius:50%;background:#F4EDDF;color:var(--pine);
+    display:flex;align-items:center;justify-content:center;font-family:'Bricolage Grotesque',sans-serif;
+    font-weight:800;font-size:14px;letter-spacing:.04em;box-shadow:0 3px 10px rgba(0,0,0,.3),inset 0 0 0 4px var(--sun);cursor:pointer;}
+  .wheel-hub:active{transform:translate(-50%,-50%) scale(.94);}
+  .wheel-result{font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:24px;color:var(--sun);
+    min-height:30px;text-align:center;}
+  .wheel-go{background:var(--sun);color:#123;border:none;font-family:'Bricolage Grotesque',sans-serif;font-weight:800;
+    font-size:19px;padding:15px 46px;border-radius:14px;cursor:pointer;box-shadow:0 4px 0 #C57C18;}
+  .wheel-go:active{transform:translateY(3px);box-shadow:0 1px 0 #C57C18;}
+  .wheel-go:disabled{opacity:.5;box-shadow:none;}
+  .confetti{position:absolute;top:-14px;width:11px;height:14px;border-radius:2px;z-index:4;pointer-events:none;
+    animation:confdrop 2.4s cubic-bezier(.3,.6,.5,1) forwards;}
+  @keyframes confdrop{0%{transform:translateY(0) rotate(0);opacity:1;}100%{transform:translateY(105vh) rotate(720deg);opacity:.9;}}
+
+  /* car-games deck */
+  .deck{background:var(--paper);border-radius:16px;box-shadow:var(--shadow);padding:14px;}
+  .deck-cats{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:12px;}
+  .deck-cat{border:1.5px solid var(--line);background:var(--paper);color:var(--pine);border-radius:18px;
+    padding:7px 12px;font-family:'Space Mono',monospace;font-size:11px;font-weight:700;cursor:pointer;transition:.12s;}
+  .deck-cat.on{background:var(--sea);border-color:var(--sea);color:#fff;}
+  .deck-cat:active{transform:scale(.95);}
+  .deck-card{background:var(--sea-soft);border-radius:12px;padding:20px 16px;min-height:90px;
+    display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;color:var(--pine);}
+  .deck-card .g-q{font-family:'Bricolage Grotesque',sans-serif;font-weight:700;font-size:18px;line-height:1.3;}
+  .deck-card .g-big{font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:24px;}
+  .deck-card .g-label{font-family:'Space Mono',monospace;font-size:11px;text-transform:uppercase;letter-spacing:.1em;color:var(--sea);margin-bottom:6px;}
+  .g-reveal{margin-top:12px;background:var(--sun);border:none;color:#123;font-family:'Space Mono',monospace;font-weight:700;
+    font-size:12px;padding:8px 16px;border-radius:18px;cursor:pointer;text-transform:uppercase;letter-spacing:.06em;}
+  .g-a{margin-top:12px;font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:20px;color:var(--coral);}
+  .deck-more{margin-top:12px;width:100%;background:var(--pine);color:#F4EDDF;border:none;font-family:'Space Mono',monospace;
+    font-weight:700;font-size:12px;letter-spacing:.06em;text-transform:uppercase;padding:12px;border-radius:11px;cursor:pointer;}
+  .deck-more:active{transform:scale(.98);}
+
+  /* plate hunt */
+  .plates{display:flex;flex-wrap:wrap;gap:7px;}
+  .plate{border:1.5px solid var(--line);background:var(--paper);color:var(--ink);border-radius:9px;
+    padding:7px 11px;font-family:'Space Mono',monospace;font-size:11.5px;font-weight:700;cursor:pointer;transition:.12s;box-shadow:var(--shadow);}
+  .plate:active{transform:scale(.94);}
+  .plate.got{background:var(--sea);border-color:var(--sea);color:#fff;}
+</style>
+</head>
+<body>
+<div id="lock">
+  <div class="lock-card">
+    <div class="lock-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></div>
+    <div class="lock-title">SF Family Road Trip</div>
+    <div class="lock-sub">Enter the family PIN</div>
+    <div class="pin-dots" id="pinDots"><span></span><span></span><span></span><span></span></div>
+    <div class="pin-err" id="pinErr"></div>
+    <div class="keypad" id="keypad"></div>
+  </div>
+</div>
+<header>
+  <div class="wrap">
+    <p class="eyebrow">Highway 5 · 101 · the coast</p>
+    <h1>SF Family<br>Road Trip</h1>
+    <p class="subline" id="subline">Jul 19–24 2026 · Ben, Tavvy, Kennedy, Cameron & Savanna</p>
+    <div class="countdown" id="countdown"></div>
+    <div class="progress">
+      <div class="pct"><span class="odo" id="odo">0 / 0</span><span class="lab">checked off</span></div>
+      <div class="road"><div class="fill" id="fill"></div><div class="dash"></div></div>
+    </div>
+  </div>
+</header>
+
+<div class="wrap">
+  <main id="main"></main>
+  <footer>
+    <button class="reset" id="reset">Reset all check-offs</button>
+    <p class="sync" id="sync">Progress saves automatically · <b id="syncState">…</b></p>
+    <button class="relock" id="relock">🔒 Lock app</button>
+  </footer>
+</div>
+
+<nav class="tabbar" id="tabbar">
+  <button class="tabbtn on" data-tab="itinerary"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.3-7-11a7 7 0 0 1 14 0c0 4.7-7 11-7 11Z"/><circle cx="12" cy="10" r="2.4"/></svg><span>Trip</span></button>
+  <button class="tabbtn" data-tab="games"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="18" height="12" rx="3"/><circle cx="8" cy="12" r="1.3" fill="currentColor" stroke="none"/><circle cx="16" cy="10" r="1.2" fill="currentColor" stroke="none"/><circle cx="16.5" cy="14" r="1.2" fill="currentColor" stroke="none"/></svg><span>Games</span></button>
+  <button class="tabbtn" data-tab="spinner"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13" r="8"/><path d="M12 13 L12 5.2"/><path d="M12 13 L18 16"/><path d="M12 2.5 l2 2.5 l-4 0 Z" fill="currentColor" stroke="none"/></svg><span>Spinner</span></button>
+  <button class="tabbtn" data-tab="other"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg><span>Other</span></button>
+</nav>
+
+<div id="quiz">
+  <div class="q-bar"><span id="quizTitle">Trivia</span><button class="q-close" id="quizClose" aria-label="Close">×</button></div>
+  <div id="quizBody"></div>
+</div>
+
+<div id="spinOverlay">
+  <button class="q-close spin-x" id="spinClose" aria-label="Close">×</button>
+  <div class="wheel-title">Who picks?</div>
+  <div class="wheel-stage">
+    <div class="wheel-pointer"></div>
+    <svg id="wheelSvg" viewBox="0 0 300 300"><g id="wheelG"></g></svg>
+    <div class="wheel-hub" id="wheelHub">SPIN</div>
+  </div>
+  <div class="wheel-result" id="wheelResult"></div>
+  <button class="wheel-go" id="wheelGo">Spin!</button>
+</div>
+
+<script>
+const CHECK = '<svg viewBox="0 0 24 24"><polyline points="4 12 10 18 20 6"/></svg>';
+const PIN = '<svg class="pin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="2.6"/></svg>';
+const PHONE = '<svg class="pin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6 19.8 19.8 0 0 1-3.1-8.7A2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.4 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2Z"/></svg>';
+function geo(a,p){
+  if(!a&&!p)return'';
+  let h='<div class="geo">';
+  if(a)h+=`<span class="addr">${a}</span>`;
+  if(a)h+=`<a class="maps" href="https://maps.apple.com/?daddr=${encodeURIComponent(a)}" target="_blank" rel="noopener">${PIN}Maps</a>`;
+  if(p)h+=`<a class="call" href="tel:${p}">${PHONE}Call</a>`;
+  return h+'</div>';
+}
+const CHEV = '<svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>';
+
+const TRIP = {
+  days:[
+    {n:1,date:"Sun · Jul 19",title:"Drive Day + Waterfront + Sushi",type:"drive",dateISO:"2026-07-19",leg:"Home → SF · ~390 mi · ~6½ hr",
+     items:[
+      {t:"4:30 AM",x:"Leave home — kids sleep in the truck"},
+      {t:"7:30 AM",x:"Bravo Farms, Kettleman City — breakfast + Old West play area",a:"33341 Bernard Dr, Kettleman City, CA 93239"},
+      {t:"11:30 AM",x:"Arrive SF · drop bags at the Fairmont · park at the Masonic",a:"950 Mason St, San Francisco, CA 94108"},
+      {t:"Afternoon",x:"Cable car down to the wharf — Pier 39 sea lions, Musée Mécanique, Ghirardelli sundaes",a:"Pier 39, San Francisco, CA 94133"}],
+     meals:[{k:"Lunch",x:"Boudin Bakery — chowder in a sourdough bowl",a:"160 Jefferson St, San Francisco, CA 94133",p:"+14153515561"},
+            {k:"Dinner",x:"Tamago Sushi — conveyor belt at Pier 39 (walk-in)",a:"2700 Taylor St, San Francisco, CA 94133",p:"+18312571832"}]},
+    {n:2,date:"Mon · Jul 20",title:"Golden Gate Park + Korean",type:"city",dateISO:"2026-07-20",leg:"Truck garaged · Muni day",
+     items:[
+      {t:"Muni",x:"Take the N Judah / #44 out to the park (truck stays garaged)"},
+      {t:"All day",x:"California Academy of Sciences — aquarium, planetarium, rainforest dome",a:"55 Music Concourse Dr, San Francisco, CA 94118",p:"+14153798000"}],
+     meals:[{k:"Lunch",x:"Academy café"},
+            {k:"Dinner",x:"um.ma — Korean BBQ near the park (reserve)",a:"1220 9th Ave, San Francisco, CA 94122",p:"+14156107515"}]},
+    {n:3,date:"Tue · Jul 21",title:"Redwoods + Sausalito + Chinatown",type:"drive",dateISO:"2026-07-21",leg:"Around Marin · ~40 mi",
+     items:[
+      {t:"8:30 AM",x:"Muir Woods — reserved parking · flat redwood boardwalk loop",a:"Muir Woods National Monument, Mill Valley, CA 94941",p:"+14155612850"},
+      {t:"Midday",x:"Lunch + views in Sausalito"},
+      {t:"Evening",x:"Back over the bridge · Chinatown stroll — fortune cookie factory, Good Mong Kok bao",a:"56 Ross Alley, San Francisco, CA 94108"}],
+     meals:[{k:"Lunch",x:"Fish. — dockside seafood in Sausalito",a:"350 Harbor Dr, Sausalito, CA 94965",p:"+14153313474"},
+            {k:"Dinner",x:"China Live — soup dumplings + Peking duck",a:"644 Broadway, San Francisco, CA 94133",p:"+14157888188"}]},
+    {n:4,date:"Wed · Jul 22",title:"Berkeley — Dad's Alma Mater",type:"city",dateISO:"2026-07-22",leg:"Truck garaged · BART day",
+     items:[
+      {t:"BART",x:"BART under the Bay to Downtown Berkeley (truck stays garaged)",a:"Downtown Berkeley BART, 2160 Shattuck Ave, Berkeley, CA 94704"},
+      {t:"Morning",x:"Up the Campanile · walk Sproul Plaza & Doe Library",a:"Sather Tower, UC Berkeley, Berkeley, CA 94720"},
+      {t:"Afternoon",x:"Lawrence Hall of Science — hands-on exhibits + Bay views (bus up the hill)",a:"1 Centennial Dr, Berkeley, CA 94720"}],
+     meals:[{k:"Lunch",x:"Cheese Board Collective — the co-op pizza of the day",a:"1512 Shattuck Ave, Berkeley, CA 94709",p:"+15105493183"},
+            {k:"Dinner",x:"Udon Mugizo, Japantown — mentai cream udon",a:"1581 Webster St, San Francisco, CA 94115",p:"+14159313118"}]},
+    {n:5,date:"Thu · Jul 23",title:"Santa Cruz → Marina",type:"drive",dateISO:"2026-07-23",leg:"SF → Santa Cruz → Marina · ~107 mi",
+     items:[
+      {t:"Morning",x:"Check out · drive to Santa Cruz (~1.5 hr)",a:"400 Beach St, Santa Cruz, CA 95060"},
+      {t:"11–3",x:"Santa Cruz Beach Boardwalk — Giant Dipper, arcade, beach",a:"400 Beach St, Santa Cruz, CA 95060",p:"+18314235590"},
+      {t:"~4 PM",x:"Drive to Marina · settle in with our friends"}],
+     meals:[{k:"Lunch",x:"Boardwalk — corn dogs + garlic fries"},
+            {k:"Dinner",x:"With friends in Marina — their pick"}]},
+    {n:6,date:"Fri · Jul 24",title:"Aquarium → OstrichLand → Solvang → Home",type:"drive",dateISO:"2026-07-24",leg:"Monterey → home (101) · ~365 mi",
+     items:[
+      {t:"9:00 AM",x:"Monterey Bay Aquarium — otters, kelp forest, jellyfish",a:"886 Cannery Row, Monterey, CA 93940",p:"+18316484800"},
+      {t:"~2:30",x:"OstrichLand USA (Buellton) — hand-feed ostriches & emus",a:"610 E Hwy 246, Solvang, CA 93463",p:"+18056869696"},
+      {t:"~3:30",x:"Solvang — Danish village + Olsen's bakery for the road",a:"1529 Mission Dr, Solvang, CA 93463",p:"+18056886314"},
+      {t:"~4:30",x:"Last leg home (~3 hr)"}],
+     meals:[{k:"Lunch",x:"Cannery Row, Monterey",a:"Cannery Row, Monterey, CA 93940"},
+            {k:"Dinner",x:"On the road / home"}]}
+  ],
+  booking:[
+    {x:"Monterey Bay Aquarium tickets (Fri Jul 24) — sells out on summer days"},
+    {x:"California Academy of Sciences timed tickets (Mon Jul 20)"},
+    {x:"Lawrence Hall of Science tickets (Wed Jul 22)"},
+    {x:"Call Masonic Garage re: truck clearance — (415) 474-1567"},
+    {x:"Set up Clipper on our phones (or plan to tap a card)"}
+  ],
+  bookingNote:"✓ Muir Woods parking and the Fairmont (Jul 19–23) are already booked. Everything else — Tamago, udon, China Live, Cheese Board, cable cars, Santa Cruz, OstrichLand, Solvang — is walk-in.",
+  trivia:[
+    {t:"On the 5",e:"🛻",tag:"The drive up · Day 1",q:[
+      {q:"What's the capital of California?",c:["Los Angeles","Sacramento","San Francisco"],a:1},
+      {q:"Which ocean is next to California?",c:["Atlantic","Pacific","Indian"],a:1},
+      {q:"California's nickname is the ___ State.",c:["Golden","Silver","Rainbow"],a:0},
+      {q:"California grows most of the world's supply of which nut?",c:["Peanuts","Almonds","Coconuts"],a:1,f:"Almost every almond on Earth comes from California!"},
+      {q:"The big flat farmland I-5 crosses is the ___ Valley.",c:["Central","Candy","Ice"],a:0},
+      {q:"California's state animal is the grizzly ___.",c:["Bear","Wolf","Shark"],a:0},
+      {q:"Which is bigger — a car or a big-rig truck?",c:["Car","Truck"],a:1},
+      {q:"What color traffic light means GO?",c:["Red","Green","Blue"],a:1},
+      {q:"What color light means STOP?",c:["Green","Red","Purple"],a:1},
+      {q:"What do you fill the truck up with to keep driving?",c:["Gas","Milk","Juice"],a:0},
+      {q:"What is a baby cow called?",c:["Calf","Cub","Chick"],a:0},
+      {q:"What shape is a STOP sign?",c:["Octagon (8 sides)","Circle","Triangle"],a:0},
+      {q:"What do you buckle to stay safe in the car?",c:["Seatbelt","Shoelace","Necklace"],a:0},
+      {q:"The tallest trees on Earth grow in California — the ___.",c:["Redwoods","Palm trees","Cactus"],a:0},
+      {q:"Which is hotter in summer?",c:["The Central Valley","The foggy beach"],a:0},
+      {q:"What do cows say?",c:["Moo","Baa","Oink"],a:0},
+      {q:"A dried grape is called a ___.",c:["Raisin","Prune","Date"],a:0},
+      {q:"What big mountains run along California's east side?",c:["Sierra Nevada","Rocky Mountains","Alps"],a:0},
+      {q:"Almonds grow on ___.",c:["Trees","Vines","Underground"],a:0},
+      {q:"What do you call a highway spot to stop and use the bathroom?",c:["Rest stop","Bus stop","Full stop"],a:0},
+      {q:"Which US state has the MOST people?",c:["California","Texas","Alaska"],a:0},
+      {q:"What tool tells the driver how fast the car is going?",c:["Speedometer","Thermometer","Telescope"],a:0},
+      {q:"Farmers water dry fields using ___.",c:["Irrigation","Rain dances","Nothing"],a:0},
+      {q:"What color is a ripe orange?",c:["Orange","Blue","Green"],a:0},
+      {q:"Which travels faster on the highway?",c:["A truck","A person walking"],a:0},
+      {q:"What do you call the painted lines that divide the road?",c:["Lane lines","Crayons","Zippers"],a:0},
+      {q:"Sunflowers in a field turn to follow the ___.",c:["Sun","Moon","Wind"],a:0},
+      {q:"How many wheels does a normal car have?",c:["Four","Two","Eight"],a:0},
+      {q:"A place where lots of grapevines grow is a ___.",c:["Vineyard","Junkyard","Shipyard"],a:0},
+      {q:"When the trip is long, it's smart to take a ___ to stretch.",c:["Break","Nap only","Wrong turn"],a:0}]},
+    {t:"Fog City",e:"🌉",tag:"San Francisco · Days 1–3",q:[
+      {q:"What color is the Golden Gate Bridge?",c:["Gold","International Orange","Blue"],a:1,f:"Its real color is 'International Orange' — never actually gold."},
+      {q:"SF's hills are climbed by historic ___ cars.",c:["Bumper","Cable","Race"],a:1},
+      {q:"The old island prison in the bay is called ___.",c:["Alcatraz","Atlantis","Neverland"],a:0},
+      {q:"Which animals bark and pile onto the docks at Pier 39?",c:["Sea lions","Tigers","Penguins"],a:0},
+      {q:"SF is famous for a tangy bread called ___.",c:["Sourdough","Banana bread","Cornbread"],a:0},
+      {q:"In summer, what rolls in off the ocean and covers the city?",c:["Fog","Snow","Sand"],a:0},
+      {q:"Locals gave the fog a funny nickname. It's ___.",c:["Karl","Bob","Steve"],a:0,f:"Yes — the fog is named Karl!"},
+      {q:"A cable car is pulled along by a moving ___ under the street.",c:["Cable","Snake","River"],a:0},
+      {q:"Sea lions are most like which animal?",c:["Seals","Sharks","Whales"],a:0},
+      {q:"Ghirardelli is famous for making ___.",c:["Chocolate","Pizza","Tacos"],a:0},
+      {q:"What surprise is hidden inside a fortune cookie?",c:["A paper message","Cream","A coin"],a:0},
+      {q:"You cross the bay on a boat called a ___.",c:["Ferry","Canoe","Submarine"],a:0},
+      {q:"What do you put clam chowder inside at the Wharf?",c:["A bread bowl","A shoe","A cup only"],a:0},
+      {q:"Which is taller?",c:["The bridge's towers","A house"],a:0},
+      {q:"Sourdough gets its sour taste from tiny living ___.",c:["Yeast","Ants","Rocks"],a:0},
+      {q:"The famous crooked, curvy street is ___ Street.",c:["Lombard","Straight","Loop"],a:0},
+      {q:"A baby sea lion is called a ___.",c:["Pup","Cub","Kit"],a:0},
+      {q:"Chinese New Year in Chinatown has a big dancing ___.",c:["Dragon","Robot","Bear"],a:0},
+      {q:"Which is usually colder?",c:["A San Francisco summer","A desert summer"],a:0},
+      {q:"What do you wear in chilly, foggy SF?",c:["A jacket","A swimsuit only","Snow boots"],a:0},
+      {q:"The Golden Gate Bridge is held up by giant ___.",c:["Cables & towers","Balloons","Magnets"],a:0},
+      {q:"The tall pointy skyscraper is the ___ Pyramid.",c:["Transamerica","Cheese","Sand"],a:0},
+      {q:"What sea creature juggles and claps at aquariums?",c:["Sea lion","Jellyfish","Crab"],a:0},
+      {q:"A bay is a part of the ___.",c:["Ocean","Desert","Sky"],a:0},
+      {q:"Boats honk a horn in the fog so they don't ___.",c:["Crash","Sing","Race"],a:0},
+      {q:"The person who works a cable car's brake is the ___.",c:["Gripman","Pilot","Captain"],a:0},
+      {q:"Golden Gate Park is home to a big glass ___ full of plants.",c:["Greenhouse","Igloo","Barn"],a:0},
+      {q:"What do you call the walkway along the water at Fisherman's Wharf?",c:["The pier","The runway","The driveway"],a:0},
+      {q:"Which is longer — the Golden Gate Bridge or a school bus?",c:["The bridge","A school bus"],a:0},
+      {q:"Trolley-like cable cars ring a ___ as they go.",c:["Bell","Buzzer","Whistle"],a:0}]},
+    {t:"Go Bears!",e:"🐻",tag:"Cal & Berkeley · Day 4",q:[
+      {q:"UC Berkeley's mascot is a golden ___.",c:["Bear","Eagle","Tiger"],a:0},
+      {q:"The Cal mascot bear's name is ___.",c:["Oski","Smokey","Teddy"],a:0},
+      {q:"Cal's school colors are blue and ___.",c:["Gold","Green","Pink"],a:0},
+      {q:"Berkeley's tall bell tower is nicknamed the ___.",c:["Campanile","Big Ben","Beacon"],a:0},
+      {q:"People shorten 'UC Berkeley' to just ___.",c:["Cal","Berk","Bee"],a:0},
+      {q:"The Campanile makes music with its ___.",c:["Bells","Guitar","Drums"],a:0},
+      {q:"How do you get from SF to Berkeley under the bay?",c:["The BART train","Swimming","A balloon"],a:0},
+      {q:"BART is a kind of ___.",c:["Train","Boat","Plane"],a:0},
+      {q:"A bear's body is covered in ___.",c:["Fur","Feathers","Scales"],a:0},
+      {q:"What sweet treat, made by bees, do bears love?",c:["Honey","Milk","Bread"],a:0},
+      {q:"Where do bears sleep through the winter?",c:["A den (hibernating)","A nest","The ocean"],a:0},
+      {q:"The science museum in the Berkeley hills is ___ Hall of Science.",c:["Lawrence","Newton","Einstein"],a:0},
+      {q:"From the top of the Campanile you can see the whole ___.",c:["Bay","Desert","Jungle"],a:0},
+      {q:"A school you go to after high school is a ___.",c:["University","Preschool","Daycare"],a:0},
+      {q:"Which is bigger?",c:["A grizzly bear","A house cat"],a:0},
+      {q:"Cal plays Stanford every year in the 'Big ___.'",c:["Game","Nap","Lunch"],a:0},
+      {q:"What sound does a bear make?",c:["Roar","Meow","Tweet"],a:0},
+      {q:"A set of bells that play songs together is a ___.",c:["Carillon","Trumpet","Fiddle"],a:0},
+      {q:"A round pizza is usually cut into ___.",c:["Slices","Cubes","Balls"],a:0},
+      {q:"'Golden' is a shiny shade of which color?",c:["Yellow","Purple","Black"],a:0},
+      {q:"Which is taller?",c:["The Campanile","A giraffe"],a:0},
+      {q:"What do you wear on your head at graduation?",c:["A cap","A crown","A helmet"],a:0},
+      {q:"A baby bear is called a ___.",c:["Cub","Calf","Kit"],a:0},
+      {q:"To ride BART you tap a ___.",c:["Clipper card","Password","House key"],a:0},
+      {q:"A bear can stand up on how many legs?",c:["Two","Six","Ten"],a:0},
+      {q:"Learning new things makes your ___ stronger.",c:["Brain","Toes","Hair"],a:0},
+      {q:"Berkeley is on the ___ side of the bay from SF.",c:["East","West","Under"],a:0},
+      {q:"Students carry their books in a ___.",c:["Backpack","Suitcase","Basket"],a:0},
+      {q:"Bears have a great sense of ___ for finding food.",c:["Smell","Hearing only","Taste only"],a:0},
+      {q:"Which is a real Cal cheer?",c:["Go Bears!","Go Fish!","Go Home!"],a:0}]},
+    {t:"Into the Redwoods",e:"🌲",tag:"Muir Woods · Day 3",q:[
+      {q:"Muir Woods is famous for giant ___ trees.",c:["Redwood","Palm","Apple"],a:0},
+      {q:"Coast redwoods are the ___ trees on Earth.",c:["Tallest","Shortest","Widest"],a:0},
+      {q:"What yellow, slimy critter lives in the redwood forest?",c:["Banana slug","Ladybug","Firefly"],a:0},
+      {q:"Some redwoods are more than ___ years old.",c:["2,000","20","200"],a:0},
+      {q:"Muir Woods is named after naturalist John ___.",c:["Muir","Deere","Legend"],a:0},
+      {q:"Trees make their food from sunlight. This is called ___.",c:["Photosynthesis","Napping","Baking"],a:0},
+      {q:"What gas do trees give off that we need to breathe?",c:["Oxygen","Smoke","Helium"],a:0},
+      {q:"The tough outer layer of a tree is the ___.",c:["Bark","Skin","Shell"],a:0},
+      {q:"You can guess a tree's age by counting its ___.",c:["Rings","Leaves","Roots"],a:0},
+      {q:"What holds a tree firmly in the ground?",c:["Roots","Wheels","Glue"],a:0},
+      {q:"A baby deer is called a ___.",c:["Fawn","Cub","Pup"],a:0},
+      {q:"Which is taller?",c:["A redwood tree","A 10-story building"],a:0,f:"Some redwoods top 300 feet — taller than a 30-story building!"},
+      {q:"A banana slug feels ___.",c:["Slimy","Fluffy","Spiky"],a:0},
+      {q:"Owls in the forest mostly come out at ___.",c:["Night","Noon","Never"],a:0},
+      {q:"A walk in the woods is called a ___.",c:["Hike","Swim","Flight"],a:0},
+      {q:"Redwoods grow near the coast where there's lots of ___.",c:["Fog","Snow","Sand"],a:0},
+      {q:"Which tree part turns green and catches sunlight?",c:["Leaves","Roots","Bark"],a:0},
+      {q:"A bumpy lump that can grow a whole new redwood is a ___.",c:["Burl","Knee","Bubble"],a:0},
+      {q:"Woodpeckers tap on trees with their ___.",c:["Beak","Feet","Tail"],a:0},
+      {q:"Tiny new plants starting to grow are called ___.",c:["Seedlings","Puppies","Chicks"],a:0},
+      {q:"Which animal might scamper up a redwood?",c:["Squirrel","Whale","Penguin"],a:0},
+      {q:"Ferns on the forest floor are what color?",c:["Green","Blue","Red"],a:0},
+      {q:"Thick redwood bark helps protect the tree from ___.",c:["Fire","Rain","Wind"],a:0},
+      {q:"Lots of trees growing together make a ___.",c:["Forest","Herd","Flock"],a:0},
+      {q:"What falls from many trees in autumn?",c:["Leaves","Rocks","Rain only"],a:0},
+      {q:"Which sense helps you smell the fresh forest air?",c:["Smell (nose)","Hearing","Sight"],a:0},
+      {q:"Being quiet in the woods helps you hear the ___.",c:["Birds","TV","Cars"],a:0},
+      {q:"Water that falls from the sky to help trees grow is ___.",c:["Rain","Lava","Sand"],a:0},
+      {q:"A tree drinks water up through its ___.",c:["Roots","Leaves only","Bark only"],a:0},
+      {q:"Redwoods belong to a family of trees that stay green all ___.",c:["Year","Winter only","Summer only"],a:0}]},
+    {t:"Otters & the Bay",e:"🦦",tag:"Monterey · Day 6",q:[
+      {q:"Sea otters wrap up in ___ so they don't float away while sleeping.",c:["Kelp","Rope","Blankets"],a:0},
+      {q:"A group of floating otters is called a ___.",c:["Raft","Herd","Flock"],a:0,f:"A raft of otters can be dozens strong!"},
+      {q:"Otters crack open shells using a ___ as a tool.",c:["Rock","Fork","Hammer"],a:0},
+      {q:"Kelp is a giant kind of ___.",c:["Seaweed","Tree","Flower"],a:0},
+      {q:"Jellyfish are made mostly of ___.",c:["Water","Jelly","Air"],a:0},
+      {q:"Sea otters have the ___ fur of any animal.",c:["Thickest","Shortest","Wettest"],a:0},
+      {q:"Sea otters float on their ___.",c:["Backs","Heads","Feet"],a:0},
+      {q:"A baby otter is called a ___.",c:["Pup","Cub","Chick"],a:0},
+      {q:"Which is bigger?",c:["A blue whale","A jellyfish"],a:0},
+      {q:"The biggest animal that ever lived is the blue ___.",c:["Whale","Shark","Fish"],a:0},
+      {q:"An octopus has how many arms?",c:["Eight","Two","Twenty"],a:0},
+      {q:"Fish breathe underwater using their ___.",c:["Gills","Nose","Lungs"],a:0},
+      {q:"Sea otters hold ___ while they sleep so they stay together.",c:["Paws (hands)","Fish","Rocks"],a:0,f:"So they don't drift apart on the waves!"},
+      {q:"The aquarium sits on ___ Row.",c:["Cannery","Candy","Otter"],a:0},
+      {q:"Starfish are also called sea ___.",c:["Stars","Dogs","Birds"],a:0},
+      {q:"How many arms does a starfish usually have?",c:["Five","Ten","One"],a:0},
+      {q:"Crabs usually walk ___.",c:["Sideways","Backwards only","By flying"],a:0},
+      {q:"For seahorses, which parent carries the babies?",c:["The dad","The mom","The grandpa"],a:0,f:"Yes — the seahorse dad has the babies!"},
+      {q:"Ocean water tastes ___.",c:["Salty","Sweet","Sour"],a:0},
+      {q:"A puffer fish puffs up into a ___ when scared.",c:["Ball","Square","Star"],a:0},
+      {q:"Are dolphins fish or mammals?",c:["Mammals","Fish"],a:0},
+      {q:"What do sea otters use to help warm up instead of fat?",c:["Thick fur","Sweaters","Fire"],a:0},
+      {q:"Kelp forests are home to lots of ___.",c:["Fish","Camels","Lions"],a:0},
+      {q:"Which animal is the fastest swimmer?",c:["Sailfish","Turtle","Starfish"],a:0},
+      {q:"A jellyfish moves by squeezing and ___.",c:["Squishing (pulsing)","Kicking","Rowing"],a:0},
+      {q:"Sharks have skeletons made of bendy ___ (not bone).",c:["Cartilage","Plastic","Rock"],a:0},
+      {q:"Otters eat sea urchins, which are spiky like a ___.",c:["Pincushion","Balloon","Pillow"],a:0},
+      {q:"A group of fish swimming together is a ___.",c:["School","Class","Team"],a:0},
+      {q:"To see underwater you might wear ___.",c:["Goggles","Mittens","A hat"],a:0},
+      {q:"Whales come up to the surface to breathe through a ___.",c:["Blowhole","Straw","Nose ring"],a:0}]},
+    {t:"The Way Home",e:"🎢",tag:"Santa Cruz & Solvang · Days 5–6",q:[
+      {q:"At OstrichLand you also feed ostriches' cousins, the ___.",c:["Emus","Turkeys","Penguins"],a:0},
+      {q:"Ostriches are the world's ___ birds.",c:["Largest","Smallest","Fastest-flying"],a:0},
+      {q:"Can ostriches fly?",c:["No","Yes","Only at night"],a:0},
+      {q:"Ostriches can't fly, but they can ___ super fast.",c:["Run","Swim","Dig"],a:0},
+      {q:"Solvang is built to look like a village from ___.",c:["Denmark","Japan","Egypt"],a:0},
+      {q:"Santa Cruz's wooden roller coaster is the Giant ___.",c:["Dipper","Dragon","Loop"],a:0},
+      {q:"A Danish pancake-ball treat is called ___.",c:["Aebleskiver","Churro","Mochi"],a:0},
+      {q:"An ostrich lays the ___ egg of any bird.",c:["Biggest","Smallest","Bluest"],a:0},
+      {q:"The fun park by the beach with rides is a ___.",c:["Boardwalk","Sidewalk","Freeway"],a:0},
+      {q:"A roller coaster climbs up slowly, then goes ___.",c:["Down fast!","To sleep","Away forever"],a:0},
+      {q:"Solvang has buildings with spinning arms called ___.",c:["Windmills","Slides","Cranes"],a:0},
+      {q:"Which is taller?",c:["An ostrich","A kindergartner"],a:0,f:"Ostriches can stand up to 9 feet tall!"},
+      {q:"At the beach you build castles out of ___.",c:["Sand","Snow","Bricks"],a:0},
+      {q:"Cotton candy is made from spun ___.",c:["Sugar","Cheese","Cotton"],a:0},
+      {q:"Which sea animals might you see on the Santa Cruz wharf?",c:["Sea lions","Elephants","Bears"],a:0},
+      {q:"A Ferris wheel spins slowly in a big ___.",c:["Circle","Square","Line"],a:0},
+      {q:"Emus come from which faraway country?",c:["Australia","France","Canada"],a:0},
+      {q:"Ostriches mostly eat ___.",c:["Plants & seeds","Only meat","Only ice cream"],a:0},
+      {q:"Waves at the beach come from the ___.",c:["Ocean","Pool","River"],a:0},
+      {q:"A merry-go-round (carousel) has painted ___ that go up and down.",c:["Horses","Cars","Fish"],a:0},
+      {q:"Denmark is a country on which continent?",c:["Europe","Africa","Asia"],a:0},
+      {q:"What do you put on so you don't get sunburned?",c:["Sunscreen","Ketchup","Paint"],a:0},
+      {q:"An ostrich's eye is bigger than its ___.",c:["Brain","House","Egg"],a:0,f:"True — an ostrich eye is bigger than its brain!"},
+      {q:"Which is faster in a race?",c:["An ostrich","A grown-up person"],a:0},
+      {q:"A tall tower by the sea that shines a light for boats is a ___.",c:["Lighthouse","Treehouse","Doghouse"],a:0},
+      {q:"After a long road trip, it feels great to sleep in your own ___.",c:["Bed","Car","Shoe"],a:0},
+      {q:"A salty snack twisted into a knot is a ___.",c:["Pretzel","Donut","Cookie"],a:0},
+      {q:"Ostriches have very long, strong ___ for running and kicking.",c:["Legs","Ears","Tails"],a:0},
+      {q:"How many toes does an ostrich have on each foot?",c:["Two","Ten","Five"],a:0,f:"Just two — most birds have four!"},
+      {q:"What do you say at the end of an awesome road trip?",c:["Let's do it again!","Goodbye forever","Nothing"],a:0}]}
+  ],
+  plates:["Alabama","Alaska","Arizona","Arkansas","California","Colorado","Connecticut","Delaware","Florida","Georgia","Hawaii","Idaho","Illinois","Indiana","Iowa","Kansas","Kentucky","Louisiana","Maine","Maryland","Massachusetts","Michigan","Minnesota","Mississippi","Missouri","Montana","Nebraska","Nevada","New Hampshire","New Jersey","New Mexico","New York","North Carolina","North Dakota","Ohio","Oklahoma","Oregon","Pennsylvania","Rhode Island","South Carolina","South Dakota","Tennessee","Texas","Utah","Vermont","Virginia","Washington","West Virginia","Wisconsin","Wyoming"],
+  games:{
+    "Would You Rather":[
+      "Would you rather fly like a bird or swim like a fish?",
+      "Would you rather have a pet dragon or a pet dinosaur?",
+      "Would you rather eat pizza every day or ice cream every day?",
+      "Would you rather be invisible or be super strong?",
+      "Would you rather visit the moon or the bottom of the ocean?",
+      "Would you rather have a talking dog or a flying skateboard?",
+      "Would you rather live in a treehouse or a castle?",
+      "Would you rather be as tall as a giraffe or as tiny as a mouse?",
+      "Would you rather have ketchup for hair or spaghetti for fingers?",
+      "Would you rather ride roller coasters all day or feed ostriches all day?",
+      "Would you rather breathe underwater or walk through walls?",
+      "Would you rather have a kangaroo pocket or a monkey tail?",
+      "Would you rather it rain lemonade or snow marshmallows?",
+      "Would you rather meet a real astronaut or a real pirate?",
+      "Would you rather be the fastest kid alive or the smartest kid alive?",
+      "Would you rather have a pet sea otter or a pet penguin?"],
+    "I Spy":[
+      "Spy something RED","Spy something GREEN","Spy something BLUE","Spy something with wheels",
+      "Spy something taller than our truck","Spy an animal","Spy something that flies","Spy something you could eat",
+      "Spy something shiny","Spy a number on a sign","Spy something round","Spy another truck"],
+    "Story Starter":[
+      "Once upon a time, a sea otter found a treasure map…",
+      "One day, an ostrich decided to open a pizza shop…",
+      "Deep in the redwood forest lived a tiny dragon who…",
+      "The cable car suddenly started to fly, and…",
+      "A friendly sea lion knocked on our car window and said…",
+      "On the Golden Gate Bridge, a giant appeared and…",
+      "Our truck grew wings and we drove into the clouds where…",
+      "A robot at the aquarium came to life and…",
+      "In Solvang, a windmill turned into a time machine that…",
+      "A talking banana slug gave us three wishes, so we…",
+      "We opened the trunk and a baby dinosaur popped out and…",
+      "The biggest wave ever carried a surfing penguin who…"],
+    "Act It Out":[
+      "a penguin","a T-rex","a sea otter cracking a shell","a roller coaster","an ostrich running",
+      "a cable car ringing its bell","a monkey","a robot","someone very sleepy","a chef tossing pizza",
+      "a superhero flying","a crab walking sideways","a redwood tree in the wind","a sea lion barking"],
+    "Riddles":[
+      {q:"What has to be broken before you can use it?",a:"An egg"},
+      {q:"What has hands but can't clap?",a:"A clock"},
+      {q:"What gets wetter the more it dries?",a:"A towel"},
+      {q:"What has a neck but no head?",a:"A bottle"},
+      {q:"What has teeth but can't bite?",a:"A comb"},
+      {q:"What goes up but never comes down?",a:"Your age"},
+      {q:"What can you catch but not throw?",a:"A cold"},
+      {q:"What has an eye but cannot see?",a:"A needle"},
+      {q:"What is full of holes but still holds water?",a:"A sponge"},
+      {q:"What kind of room has no doors or windows?",a:"A mushroom"},
+      {q:"What has ears but cannot hear?",a:"A cornfield — corn has ears!"},
+      {q:"What has four legs but never walks?",a:"A table"}]
+  },
+  reference:[
+    {h:"Stays",rows:[
+      {k:"SF — Fairmont",v:"Jul 19–23 ✓"},
+      {k:"Nob Hill suite",v:"~$625/nt"},
+      {k:"Marina",v:"friends' place"}],
+     p:"Park the truck a block away at the SF Masonic Garage, 1111 California St (~$45/nt) instead of the $100 valet — confirm clearance first."},
+    {h:"Getting around",rows:[
+      {k:"Truck garaged",v:"Days 1·2·4"},
+      {k:"Drive the truck",v:"Days 3·5·6"},
+      {k:"Kids on Muni",v:"free"}],
+     p:"Day 1 cable car + F-line streetcar · Day 2 Muni Metro to the park · Day 4 BART under the Bay to Berkeley. Adults tap a card or phone; cable car ~$9/ride (under 5 free); BART ~$5 each way."},
+    {h:"The food run",rows:[],
+     p:"Sun — Tamago conveyor sushi · Mon — um.ma Korean · Tue — China Live (Chinatown) · Wed — Udon Mugizo, Japantown · plus Boudin, Cheese Board pizza, Ghirardelli & Solvang pastries along the way."},
+    {h:"Drive legs",rows:[
+      {k:"Home → SF",v:"~390 mi"},
+      {k:"SF → Santa Cruz",v:"~76 mi"},
+      {k:"Boardwalk → Marina",v:"~31 mi"},
+      {k:"Monterey → home (101)",v:"~365 mi"},
+      {k:"Round trip",v:"~955 mi"}],
+     p:"Leave by 4:30–5 AM to dodge LA + Bay traffic; home via Highway 101 for OstrichLand & Solvang."},
+    {h:"Links",rows:[],
+     p:'<a href="https://www.montereybayaquarium.org">Monterey Aquarium</a> · <a href="https://www.calacademy.org">Cal Academy</a> · <a href="https://lawrencehallofscience.org">Lawrence Hall</a> · <a href="https://www.ostrichlandusa.com">OstrichLand</a> · <a href="https://www.solvangusa.com">Solvang</a> · <a href="https://www.clippercard.com">Clipper</a>'}
+  ]
+};
+
+/* ---------- state + storage ---------- */
+const KEY='sf-trip-checks-v1';
+let state={};
+let saveTimer=null;
+const hasCloud = typeof window!=='undefined' && window.storage && typeof window.storage.get==='function';
+function lsGet(k){try{return localStorage.getItem(k);}catch(e){return null;}}
+function lsSet(k,v){try{localStorage.setItem(k,v);}catch(e){}}
+
+async function loadState(){
+  if(hasCloud){
+    try{ const r=await window.storage.get(KEY,true); if(r&&r.value)state=JSON.parse(r.value); setSync('synced across phones'); }
+    catch(e){ setSync('synced across phones'); }
+    return;
+  }
+  const v=lsGet(KEY);            // hosted (GitHub Pages): save per device
+  if(v){try{state=JSON.parse(v);}catch(e){}}
+  setSync('saved on this device');
+}
+async function saveState(){
+  if(hasCloud){
+    clearTimeout(saveTimer);
+    saveTimer=setTimeout(async()=>{
+      try{ await window.storage.set(KEY,JSON.stringify(state),true); setSync('synced across phones'); }
+      catch(e){ setSync('save failed — retrying'); }
+    },250);
+    return;
+  }
+  lsSet(KEY,JSON.stringify(state));
+  setSync('saved on this device');
+}
+function setSync(t){const el=document.getElementById('syncState');if(el)el.textContent=t;}
+
+/* ---------- PIN lock ---------- */
+const LOCK_PIN='6791';
+let pinEntry='';
+function initLock(){
+  const lock=document.getElementById('lock');
+  if(lsGet('sf-unlocked')==='1'){ lock.style.display='none'; return; }
+  const kp=document.getElementById('keypad');
+  const keys=['1','2','3','4','5','6','7','8','9','','0','⌫'];
+  kp.innerHTML=keys.map(k=>k?`<button class="key" data-k="${k}">${k}</button>`:`<span class="key-blank"></span>`).join('');
+  kp.querySelectorAll('.key').forEach(b=>b.addEventListener('click',()=>pinPress(b.dataset.k)));
+}
+function pinPress(k){
+  const err=document.getElementById('pinErr');err.textContent='';
+  if(k==='⌫'){pinEntry=pinEntry.slice(0,-1);}
+  else if(pinEntry.length<4){pinEntry+=k;}
+  pinDots();
+  if(pinEntry.length===4){
+    if(pinEntry===LOCK_PIN){ lsSet('sf-unlocked','1'); pinUnlock(); }
+    else{ err.textContent='Wrong PIN — try again'; pinShake(); pinEntry=''; setTimeout(pinDots,350); }
+  }
+}
+function pinDots(){document.querySelectorAll('#pinDots span').forEach((d,i)=>d.classList.toggle('on',i<pinEntry.length));}
+function pinUnlock(){const l=document.getElementById('lock');l.style.opacity='0';setTimeout(()=>{l.style.display='none';},320);}
+function pinShake(){const b=document.querySelector('.lock-card');if(b){b.classList.add('shake');setTimeout(()=>b.classList.remove('shake'),420);}}
+function relock(){try{localStorage.removeItem('sf-unlocked');}catch(e){}location.reload();}
+
+/* ---------- render ---------- */
+let ITEMS=[]; // all checkable ids
+function row(id,html){
+  const done=state[id]?'done':'';
+  return `<div class="row ${done}" data-id="${id}">
+    <span class="box">${CHECK}</span><div class="content">${html}</div></div>`;
+}
+function build(){
+  ITEMS=[];
+  const m=document.getElementById('main');
+  let h='';
+
+  /* ===== ITINERARY TAB ===== */
+  h+=`<div class="tab-panel active" data-tab="itinerary">`;
+  h+=`<section id="days"><div class="sec-head"><h2>The Route</h2><span class="count" id="c-days"></span></div><div class="route">`;
+  TRIP.days.forEach(d=>{
+    h+=`<div class="stop ${d.type}" data-day="${d.n}"><div class="node">${d.n}</div><div class="card" data-card>
+      <div class="d-head"><div class="txt"><div class="d-date">${d.date}</div><div class="d-title">${d.title}</div><div class="d-leg">${d.leg}</div></div>
+      <span class="tag ${d.type}">${d.type}</span>${CHEV}</div><div class="d-body"><div class="d-inner">`;
+    d.items.forEach((it,i)=>{const id=`d${d.n}i${i}`;ITEMS.push(id);
+      h+=row(id,`<div class="when ${d.type==='drive'?'drive':''}">${it.t}</div><div class="what">${it.x}</div>${geo(it.a,it.p)}`);});
+    d.meals.forEach((it,i)=>{const id=`d${d.n}m${i}`;ITEMS.push(id);
+      h+=row(id,`<div class="kind">${it.k}</div><div class="what">${it.x}</div>${geo(it.a,it.p)}`);});
+    h+=`<label class="notes-lab">Notes / confirmation #s</label><textarea class="notes" data-note="d${d.n}" placeholder="Ticket times, confirmation numbers, who's driving…"></textarea>`;
+    h+=`</div></div></div></div>`;
+  });
+  h+=`</div></section></div>`;
+
+  /* ===== GAMES TAB ===== */
+  h+=`<div class="tab-panel" data-tab="games">`;
+  h+=`<section id="trivia"><div class="sec-head"><h2>Road Trivia</h2></div>`;
+  h+=`<p class="note" style="margin:0 2px 12px">Pick a pack for wherever you are on the drive. Tap to play.</p><div class="packs">`;
+  TRIP.trivia.forEach((p,i)=>{
+    const best=state['tvbest-'+i];
+    h+=`<button class="pack" data-pi="${i}"><span class="pe">${p.e}</span>
+      <span class="pt">${p.t}</span><span class="ptag">${p.tag}</span>
+      <span class="pmeta"><span class="pq">${p.q.length} Q</span><span class="pbest" id="pbest${i}">${best!=null?'Best '+best+'/'+p.q.length:''}</span></span>
+      <span class="play">▶ Play</span></button>`;
+  });
+  h+=`</div></section>`;
+  h+=`<section id="cargames"><div class="sec-head"><h2>Car Games</h2></div>`;
+  h+=`<div class="deck"><div class="deck-cats" id="deckCats">`;
+  Object.keys(TRIP.games).forEach(cat=>{h+=`<button class="deck-cat" data-cat="${cat}">${cat}</button>`;});
+  h+=`</div><div class="deck-card" id="deckCard">Tap a game to draw a card.</div>
+      <button class="deck-more" id="deckMore" style="display:none">Another one →</button></div></section>`;
+  h+=`<section id="plates"><div class="sec-head"><h2>Plate Hunt</h2><span class="count" id="c-plates"></span></div>`;
+  h+=`<p class="note" style="margin:0 2px 12px">Spot a license plate from another state? Tap it. How many can we find?</p><div class="plates">`;
+  TRIP.plates.forEach((st,i)=>{const got=state['pl'+i]?'got':'';h+=`<button class="plate ${got}" data-pl="${i}">${st}</button>`;});
+  h+=`</div></section></div>`;
+
+  /* ===== SPINNER TAB ===== */
+  h+=`<div class="tab-panel" data-tab="spinner">`;
+  h+=`<section id="spin"><div class="sec-head"><h2>Who Picks?</h2></div>`;
+  h+=`<div class="spinner"><div class="spin-lab">Spin to choose who gets the next song, snack, or window seat.</div>
+      <div class="spin-names" id="spinNames"></div>
+      <button class="spin-btn" id="spinBtn">🎡 Spin the Wheel!</button>
+      <div class="spin-hint">Tap a name to rename</div></div>`;
+  h+=`</section></div>`;
+
+  /* ===== OTHER TAB ===== */
+  h+=`<div class="tab-panel" data-tab="other">`;
+  h+=`<section id="book"><div class="sec-head"><h2>Book Ahead</h2><span class="count" id="c-book"></span></div><div class="list-card">`;
+  TRIP.booking.forEach((b,i)=>{const id=`bk${i}`;ITEMS.push(id);h+=row(id,`<div class="what">${b.x}</div>`);});
+  h+=`</div><p class="note">${TRIP.bookingNote}</p></section>`;
+  h+=`<section id="info"><div class="sec-head"><h2>Good to Know</h2></div>`;
+  TRIP.reference.forEach((r,i)=>{
+    h+=`<div class="acc" data-acc><button>${r.h}${CHEV}</button><div class="acc-body"><div class="acc-inner">`;
+    if(r.rows&&r.rows.length){r.rows.forEach(kv=>{h+=`<div class="kv"><span class="k">${kv.k}</span><span class="v">${kv.v}</span></div>`;});}
+    if(r.p){h+=`<p>${r.p}</p>`;}
+    h+=`</div></div></div>`;
+  });
+  h+=`</section></div>`;
+
+  m.innerHTML=h;
+  wire();
+  updateCounts();
+}
+
+/* bottom tab switching */
+function showTab(id){
+  document.querySelectorAll('.tab-panel').forEach(p=>p.classList.toggle('active',p.dataset.tab===id));
+  document.querySelectorAll('.tabbtn').forEach(b=>b.classList.toggle('on',b.dataset.tab===id));
+  document.getElementById('main').scrollTop=0;
+  window.scrollTo({top:0,behavior:'instant'in window?'instant':'auto'});
+}
+function buildNav(){
+  document.querySelectorAll('.tabbtn').forEach(b=>{
+    b.addEventListener('click',()=>showTab(b.dataset.tab));
+  });
+}
+
+function wire(){
+  document.querySelectorAll('.row').forEach(r=>{
+    r.addEventListener('click',(e)=>{
+      if(e.target.closest('a'))return; // let Maps link open without checking
+      const id=r.dataset.id;
+      state[id]=!state[id];
+      r.classList.toggle('done',!!state[id]);
+      updateCounts();saveState();
+    });
+  });
+  document.querySelectorAll('[data-card]').forEach(c=>{
+    c.querySelector('.d-head').addEventListener('click',()=>c.classList.toggle('open'));
+  });
+  document.querySelectorAll('[data-acc]').forEach(a=>{
+    a.querySelector('button').addEventListener('click',()=>a.classList.toggle('open'));
+  });
+  // notes: restore + save
+  document.querySelectorAll('textarea.notes').forEach(t=>{
+    t.value=state['note-'+t.dataset.note]||'';
+    t.addEventListener('input',()=>{state['note-'+t.dataset.note]=t.value;saveState();});
+  });
+  // trivia packs
+  document.querySelectorAll('.pack').forEach(c=>{
+    c.addEventListener('click',()=>openQuiz(parseInt(c.dataset.pi)));
+  });
+  // plate hunt
+  document.querySelectorAll('.plate').forEach(p=>{
+    p.addEventListener('click',()=>{
+      const id='pl'+p.dataset.pl;state[id]=!state[id];
+      p.classList.toggle('got',!!state[id]);updatePlates();saveState();
+    });
+  });
+  // car-games deck
+  document.querySelectorAll('.deck-cat').forEach(c=>{
+    c.addEventListener('click',()=>pickGame(c.dataset.cat));
+  });
+  const more=document.getElementById('deckMore');
+  if(more)more.addEventListener('click',()=>{if(deckCat)pickGame(deckCat);});
+  // spinner
+  renderSpin();
+  const sb=document.getElementById('spinBtn');
+  if(sb)sb.addEventListener('click',openSpinner);
+}
+
+/* plate counter */
+function updatePlates(){
+  const n=TRIP.plates.length,d=TRIP.plates.filter((_,i)=>state['pl'+i]).length;
+  setC('c-plates',[d,n]);
+}
+
+/* car-games engine */
+let deckCat=null;
+function pickGame(cat){
+  deckCat=cat;
+  const arr=TRIP.games[cat];
+  const item=arr[Math.floor(Math.random()*arr.length)];
+  const card=document.getElementById('deckCard');
+  if(cat==='Riddles'){
+    card.innerHTML=`<div class="g-q">${item.q}</div><button class="g-reveal" id="gReveal">Reveal answer</button><div class="g-a" id="gA" style="display:none">${item.a}</div>`;
+    card.querySelector('#gReveal').addEventListener('click',()=>{document.getElementById('gA').style.display='block';document.getElementById('gReveal').style.display='none';});
+  }else if(cat==='Act It Out'){
+    card.innerHTML=`<div class="g-label">Act it out — no words!</div><div class="g-big">${item}</div>`;
+  }else if(cat==='I Spy'){
+    card.innerHTML=`<div class="g-big">${item}</div>`;
+  }else{
+    card.innerHTML=`<div class="g-q">${item}</div>`;
+  }
+  document.getElementById('deckMore').style.display='block';
+  document.querySelectorAll('.deck-cat').forEach(c=>c.classList.toggle('on',c.dataset.cat===cat));
+}
+
+/* spinner */
+const SPIN_DEFAULT=['Ben','Tavvy','Kennedy','Cameron','Savanna'];
+function spinNames(){return (state.spin&&state.spin.length)?state.spin:SPIN_DEFAULT;}
+function renderSpin(){
+  const el=document.getElementById('spinNames');if(!el)return;
+  const names=spinNames();
+  el.innerHTML=names.map((n,i)=>`<button class="sname" data-si="${i}">${n}</button>`).join('');
+  el.querySelectorAll('.sname').forEach(b=>b.addEventListener('click',()=>{
+    const arr=spinNames().slice();
+    const nn=prompt('Edit name:',arr[b.dataset.si]);
+    if(nn!=null&&nn.trim()){arr[b.dataset.si]=nn.trim();state.spin=arr;saveState();renderSpin();}
+  }));
+}
+const ADULTS=['ben','tavvy'];
+let lastPick=-1;
+function pickWinner(){
+  const names=spinNames();
+  let pool=[];
+  names.forEach((n,i)=>{
+    if(i===lastPick)return;                       // no two-in-a-row
+    const w=ADULTS.includes(n.trim().toLowerCase())?1:3; // kids weighted 3x
+    for(let k=0;k<w;k++)pool.push(i);
+  });
+  if(!pool.length)names.forEach((n,i)=>pool.push(i)); // fallback (e.g. 1 name)
+  return pool[Math.floor(Math.random()*pool.length)];
+}
+/* ---- full-screen prize wheel ---- */
+const WHEEL_COLORS=['#E36552','#EE9B2D','#2FA8A0','#7C6BB0','#3FA96A','#E27DA6','#4C86C6','#D9863B'];
+let wheelRot=0, spinning=false;
+function pt(cx,cy,r,A){const a=A*Math.PI/180;return [cx+r*Math.sin(a), cy-r*Math.cos(a)];}
+function buildWheel(){
+  const names=spinNames(), N=names.length, seg=360/N, g=document.getElementById('wheelG');
+  wheelRot=0; spinning=false;
+  g.style.transition='none'; g.style.transform='rotate(0deg)';
+  let svg='';
+  for(let i=0;i<N;i++){
+    const a1=i*seg, a2=(i+1)*seg, ac=a1+seg/2;
+    const [x1,y1]=pt(150,150,150,a1), [x2,y2]=pt(150,150,150,a2);
+    const large=seg>180?1:0;
+    svg+=`<path d="M150 150 L${x1.toFixed(2)} ${y1.toFixed(2)} A150 150 0 ${large} 1 ${x2.toFixed(2)} ${y2.toFixed(2)} Z" fill="${WHEEL_COLORS[i%WHEEL_COLORS.length]}" stroke="rgba(255,255,255,.5)" stroke-width="1.5"/>`;
+    const [tx,ty]=pt(150,150,95,ac);
+    let rot=ac; if(ac>90&&ac<270)rot=ac+180;
+    const nm=names[i].length>9?names[i].slice(0,8)+'…':names[i];
+    svg+=`<text class="wheel-seg-text" x="${tx.toFixed(1)}" y="${ty.toFixed(1)}" text-anchor="middle" dominant-baseline="middle" transform="rotate(${rot.toFixed(1)} ${tx.toFixed(1)} ${ty.toFixed(1)})">${nm}</text>`;
+  }
+  g.innerHTML=svg;
+}
+function openSpinner(){
+  buildWheel();
+  document.getElementById('wheelResult').textContent='';
+  document.getElementById('wheelGo').disabled=false;
+  document.getElementById('spinOverlay').classList.add('open');
+  document.body.style.overflow='hidden';
+}
+function closeSpinner(){
+  document.getElementById('spinOverlay').classList.remove('open');
+  document.body.style.overflow='';
+}
+function spinWheel(){
+  if(spinning)return;
+  const names=spinNames(), N=names.length, seg=360/N;
+  spinning=true;
+  document.getElementById('wheelGo').disabled=true;
+  document.getElementById('wheelResult').textContent='';
+  const winner=pickWinner();
+  const ac=winner*seg+seg/2;
+  const desiredMod=((360-ac)%360+360)%360;
+  const curMod=((wheelRot%360)+360)%360;
+  let delta=desiredMod-curMod; if(delta<0)delta+=360;
+  const jitter=(Math.random()-0.5)*seg*0.55;
+  wheelRot += delta + 360*(5+Math.floor(Math.random()*2)) + jitter;
+  const g=document.getElementById('wheelG');
+  g.style.transition='transform 4.4s cubic-bezier(.15,.66,.13,1)';
+  g.style.transform=`rotate(${wheelRot}deg)`;
+  setTimeout(()=>{
+    document.getElementById('wheelResult').textContent=`🎉 ${names[winner]} picks!`;
+    lastPick=winner; spinning=false;
+    document.getElementById('wheelGo').disabled=false;
+    document.getElementById('wheelGo').textContent='Spin again';
+    confetti();
+  },4500);
+}
+function confetti(){
+  const box=document.getElementById('spinOverlay');
+  for(let i=0;i<52;i++){
+    const d=document.createElement('div');d.className='confetti';
+    d.style.left=Math.random()*100+'%';
+    d.style.background=WHEEL_COLORS[i%WHEEL_COLORS.length];
+    d.style.animationDelay=(Math.random()*0.35)+'s';
+    box.appendChild(d);
+    setTimeout(()=>d.remove(),2900);
+  }
+}
+document.getElementById('spinClose').addEventListener('click',closeSpinner);
+document.getElementById('wheelGo').addEventListener('click',spinWheel);
+document.getElementById('wheelHub').addEventListener('click',spinWheel);
+
+function countDone(prefix){
+  const ids=ITEMS.filter(i=>i.startsWith(prefix));
+  return[ids.filter(i=>state[i]).length,ids.length];
+}
+function updateCounts(){
+  const total=ITEMS.length, done=ITEMS.filter(i=>state[i]).length;
+  document.getElementById('odo').textContent=`${done} / ${total}`;
+  document.getElementById('fill').style.width=(total?done/total*100:0)+'%';
+  const dd=countDone('d'),bk=countDone('bk');
+  setC('c-days',dd);setC('c-book',bk);
+  updatePlates();
+}
+function setC(id,[d,t]){const el=document.getElementById(id);if(el)el.textContent=`${d}/${t}`;}
+
+document.getElementById('reset').addEventListener('click',()=>{
+  if(!confirm('Clear every check-off for both of you?'))return;
+  state={};
+  document.querySelectorAll('.row.done').forEach(r=>r.classList.remove('done'));
+  updateCounts();saveState();
+});
+
+/* ---------- trivia engine ---------- */
+let quiz={pack:0,qi:0,score:0,answered:false};
+function openQuiz(pi){
+  quiz={pack:pi,qi:0,score:0,answered:false};
+  document.getElementById('quiz').classList.add('open');
+  document.body.style.overflow='hidden';
+  renderQ();
+}
+function closeQuiz(){
+  document.getElementById('quiz').classList.remove('open');
+  document.body.style.overflow='';
+  refreshBest();
+}
+function refreshBest(){
+  TRIP.trivia.forEach((p,i)=>{const el=document.getElementById('pbest'+i);
+    if(el){const b=state['tvbest-'+i];el.textContent=b!=null?'Best '+b+'/'+p.q.length:'';}});
+}
+function renderQ(){
+  const p=TRIP.trivia[quiz.pack], q=p.q[quiz.qi];
+  quiz.answered=false;
+  document.getElementById('quizTitle').textContent=p.e+' '+p.t;
+  document.getElementById('quizBody').innerHTML=
+   `<div class="q-top"><span>Q ${quiz.qi+1} / ${p.q.length}</span><span class="q-score">★ ${quiz.score}</span></div>
+    <div class="q-text">${q.q}</div>
+    <div class="q-choices">${q.c.map((c,i)=>`<button class="q-choice" data-i="${i}">${c}</button>`).join('')}</div>
+    <div class="q-fact" id="qFact"></div>
+    <button class="q-next" id="qNext" style="display:none"></button>`;
+  document.querySelectorAll('.q-choice').forEach(b=>b.addEventListener('click',()=>answerQ(parseInt(b.dataset.i))));
+}
+function answerQ(i){
+  if(quiz.answered)return;quiz.answered=true;
+  const p=TRIP.trivia[quiz.pack], q=p.q[quiz.qi];
+  document.querySelectorAll('.q-choice').forEach((b,bi)=>{
+    b.disabled=true;
+    if(bi===q.a)b.classList.add('correct');
+    else if(bi===i)b.classList.add('wrong');
+  });
+  if(i===q.a)quiz.score++;
+  document.querySelector('.q-score').textContent='★ '+quiz.score;
+  if(q.f){const f=document.getElementById('qFact');f.textContent=q.f;f.style.display='block';}
+  const nx=document.getElementById('qNext');
+  nx.style.display='block';
+  nx.textContent=quiz.qi+1<p.q.length?'Next question':'See score';
+  nx.onclick=()=>{ if(quiz.qi+1<p.q.length){quiz.qi++;renderQ();} else finishQuiz(); };
+}
+function finishQuiz(){
+  const p=TRIP.trivia[quiz.pack], total=p.q.length, sc=quiz.score;
+  const best=Math.max(state['tvbest-'+quiz.pack]||0,sc);
+  state['tvbest-'+quiz.pack]=best;saveState();
+  const pct=sc/total;
+  const msg=pct===1?'Perfect run! 🏆':pct>=.66?'Nice driving! 🚗':pct>=.34?'Not bad — keep going! 🧭':'Road-trip rookie 🐣';
+  document.getElementById('quizBody').innerHTML=
+   `<div class="q-result">
+      <div class="q-big">${sc}/${total}</div>
+      <div class="q-msg">${msg}</div>
+      <div class="q-best">Best score: ${best}/${total}</div>
+      <button class="q-next" id="qAgain">Play again</button>
+      <button class="q-done" id="qDone">Back to trip</button>
+    </div>`;
+  document.getElementById('qAgain').onclick=()=>openQuiz(quiz.pack);
+  document.getElementById('qDone').onclick=closeQuiz;
+}
+document.getElementById('quizClose').addEventListener('click',closeQuiz);
+
+/* countdown + today */
+function dayStatus(){
+  const el=document.getElementById('countdown');
+  const today=new Date();today.setHours(0,0,0,0);
+  let live=null;
+  TRIP.days.forEach(d=>{const dt=new Date(d.dateISO+'T00:00:00');if(dt.getTime()===today.getTime())live=d.n;});
+  if(live){el.textContent=`Day ${live} · today`;el.classList.add('live');return live;}
+  const start=new Date('2026-07-19T00:00:00'), end=new Date('2026-07-24T00:00:00');
+  const diff=Math.round((start-today)/86400000);
+  if(diff>0)el.textContent=`${diff} day${diff===1?'':'s'} to go`;
+  else if(today>end)el.textContent='Trip complete';
+  else el.textContent='On the road';
+  return null;
+}
+
+/* boot */
+(async function(){
+  initLock();
+  const rl=document.getElementById('relock');if(rl)rl.addEventListener('click',relock);
+  await loadState();
+  buildNav();
+  build();
+  updateCounts();
+  const live=dayStatus();
+  const openN=live||1;
+  const stop=document.querySelector(`.stop[data-day="${openN}"]`);
+  if(stop){
+    stop.querySelector('[data-card]').classList.add('open');
+    if(live){stop.classList.add('today');setTimeout(()=>stop.scrollIntoView({behavior:'smooth',block:'start'}),400);}
+  }
+})();
+</script>
+</body>
+</html>
